@@ -132,27 +132,30 @@ def measurements(directory, rows, phase):
     result = []
     for row in rows:
         h = read(history_path(directory / phase, row))
-        item = {k: row[k] for k in ("repo", "number", "created", "author")}
-        reason = None
-        if not h or h["createdAt"] != row["created"]:
-            reason = "missing_or_changed_identity"
-        elif h["timelineItems"]["pageInfo"]["hasNextPage"] or h["timelineItems"]["filteredCount"] != len(h["timelineItems"]["nodes"]):
-            reason = "incomplete_history"
-        elif (
-            state_at(h, datetime.max.replace(tzinfo=timestamp(CUTOFF).tzinfo))
-            != h["state"]
-        ):
-            reason = "current_state_mismatch"
-        observations = {}
-        if not reason:
-            for age in AGES:
-                at = timestamp(row["created"]) + timedelta(days=age)
-                if state_at(h, at) == "OPEN":
-                    observations[str(age)] = (
-                        state_at(h, at + timedelta(days=1)) != "OPEN"
-                    )
-        result.append({**item, "excluded": reason, "loss": observations})
+        result.append(measure_history(row, h))
     return result
+
+
+def measure_history(row, h):
+    item = {k: row[k] for k in ("repo", "number", "created", "author")}
+    reason = None
+    if not h or h["createdAt"] != row["created"]:
+        reason = "missing_or_changed_identity"
+    elif h["timelineItems"]["pageInfo"]["hasNextPage"] or h["timelineItems"][
+        "filteredCount"
+    ] != len(h["timelineItems"]["nodes"]):
+        reason = "incomplete_history"
+    elif (
+        state_at(h, datetime.max.replace(tzinfo=timestamp(CUTOFF).tzinfo)) != h["state"]
+    ):
+        reason = "current_state_mismatch"
+    observations = {}
+    if not reason:
+        for age in AGES:
+            at = timestamp(row["created"]) + timedelta(days=age)
+            if state_at(h, at) == "OPEN":
+                observations[str(age)] = state_at(h, at + timedelta(days=1)) != "OPEN"
+    return {**item, "excluded": reason, "loss": observations}
 
 
 def cell_key(repo, age):
