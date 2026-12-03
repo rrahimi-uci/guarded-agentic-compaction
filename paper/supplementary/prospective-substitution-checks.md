@@ -21,3 +21,7 @@ Calibrate the six repository × PR-age cells separately on earlier groups. Admit
 ## Interpretation
 
 A causal representation effect needs a matched contrast with measurable operating consequences. A strong admission finding needs a rule fixed before evaluation that improves the later risk/cost trade-off relative to a plausible simple alternative. An exact tie with a simple control limits the novelty claim. Neither statistical significance nor number of runs automatically earns an ICML score.
+
+### Independent provider replication of A
+
+Before inspecting any outcomes from A, reserve the next 96 distinct GitHub authors (positions 151–246 of the same unopened inventory). Repeat the three-arm blocked design using the Anthropic Messages API and claude-sonnet-5, with native tool-use/tool-result blocks, a 1,024-token response budget per turn, six turns, and provider-default reasoning settings. Use the identical pinned specification program, snapshot tools, task instructions and grader. Strip an optional enclosing Markdown code fence from a final JSON answer identically across arms. This is a secondary portability check. Report null or opposite effects and the exact number of repeated calls per carrier. No model/provider pooling for inference.
