@@ -73,3 +73,45 @@ def test_user_turns_reset_and_do_not_cross_the_next_user_message():
     assert [r[0] for r in rows] == ["s:1", "s:2"]
     assert [r[5] for r in rows] == [1, 3]
     assert [r[-1] for r in rows] == ["missing_second_or_first_request", "eligible"]
+
+
+def test_published_aggregates_reconstruct_from_each_partition():
+    from pathlib import Path
+
+    directory = Path(__file__).resolve().parents[1] / "results" / "fleet_discovery"
+    for name, unit in [("", "sessions"), ("turns", "user_turns")]:
+        r = json.loads((directory / name / "evaluation.json").read_text())
+        total = r["total"]["all"]
+        for dimension in ["account", "harness", "week", "account_history"]:
+            for metric, value in total.items():
+                assert sum(row[metric] for row in r[dimension].values()) == value
+        account = {
+            k: dict(v, sessions=v[unit])
+            for k, v in sorted(r["account"].items(), key=lambda p: int(p[0]))
+        }
+        assert r["paired_difference_ci95"] == cluster_interval(account)
+        assert (
+            total["pooled"] - total["local"]
+            == total["only_pooled"] - total["only_local"]
+        )
+        assert sum(r["exclusion_counts"].values()) == total[unit]
+    p = json.loads((directory / "population.json").read_text())
+    assert p["all"]["requests"] == p["weekly_metadata_sums"]["requests.parquet"]
+    assert p["all"]["sessions"] == p["weekly_metadata_sums"]["sessions.parquet"]
+
+
+def test_public_execution_repricing_preserves_shared_controls():
+    from pathlib import Path
+    from fleet_discovery_execution import summarize
+
+    directory = Path(__file__).resolve().parents[1] / "results"
+    report = json.loads(
+        (directory / "fleet_discovery/public-execution.json").read_text()
+    )
+    for domain, recorded in report.items():
+        data = json.loads(
+            (directory / "substitution_development" / (domain + ".json")).read_text()
+        )
+        assert summarize(data) == recorded
+    assert report["github"]["same_recorded_execution"] == 80
+    assert report["pypi"]["same_recorded_execution"] == 0

@@ -1,0 +1,66 @@
+\subsection{Does pooling production traces expand discovery?}
+\label{app:fleet-transfer}
+
+We divided the 16 weekly FreeInference partitions~\citep{nixon2026fleet}
+chronologically. The earlier eight supplied 3,251 sessions. We froze both
+catalogues before reading later partitions. The registered endpoint requires
+two successive model requests at session start, each issuing exactly one
+visible Read call with a parsed argument skeleton and an observed successful
+result. The second request must continue from a tool result. A signature is
+the ordered pair of tool names and argument skeletons. We ranked signatures
+by earlier session frequency with support from at least three accounts.
+The pooled list uses a fleet-wide count; the local list ranks
+(harness, signature) pairs. Each was allowed eight entries, and five qualified
+in each list. All later sessions enter the primary denominator.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Unit & Incoming & Eligible & Pooled & Local, same budget & Local, up to eight per harness\\
+\midrule
+Session & 10,785 & 278 & 95 & 81 & 81\\
+User turn (exploratory) & 73,630 & 2,208 & 770 & 621 & 934\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Four pooled signatures appeared in multiple later harnesses. All 14
+discordant sessions favored pooling; nine came from accounts absent during
+discovery. A paired percentile bootstrap of accounts (10,000 draws) gives
+an interval of 0.055--0.226 percentage points. Even if both opening requests
+were eliminated on every pooled match, with zero overhead and identical
+continuations, this would remove 190 of 973,565 later model requests
+(0.0195\%), and only 28 more than the local rule. Model-call counts do
+not price differences in tokens or latency.
+
+An exploratory sensitivity resets the opening on every user turn. Equal
+budgets then yield 263 pooled-only and 114 local-only matches, a difference
+of 0.202 points (95\% interval $-0.119$ to 0.641). The more flexible local
+catalogue uses 22 entries. Catalogue size measures slots, not engineering
+effort. Removing child sessions from the full source reproduces the
+published 12,002 top-level sessions; our registered unit also includes
+children and the benchmark harness, or 14,036 released session IDs in total.
+In a later top-level, non-benchmark sensitivity, the frozen catalogues match
+87 versus 76 of 9,135. The release splits sessions at week boundaries.
+
+Because names and argument types do not identify live input values, tool
+permissions or the correct task output, equal signatures across harnesses
+need not be interchangeable. The protocol, fixed catalogues, per-week and
+per-account counts, and extraction scripts accompany the paper. This test
+quantifies the additional opportunities available to a simple frequency
+miner. It does not establish a compiler-specific execution or cost advantage.
+
+\paragraph{A public execution cross-check.}
+Repricing previously retained development episodes provides a separate
+diagnostic on 80 GitHub and 80 PyPI records. On GitHub the trace-informed
+writer and the compiler proposal produced identical observations and shared
+the same recorded continuation on all 80 cases (\$0.103 per 1,000 incoming
+cases at the pinned prices). On PyPI the forced compiler proposal cost
+\$0.145 per 1,000 versus \$0.080 for the trace-informed writer, with 80
+contracts met by each. The paired difference was \$0.064 per 1,000
+(exploratory group bootstrap interval \$0.051--\$0.077).
+These totals include execution-time fallback in the recorded runs and
+exclude setup and maintenance. The compiler's replay gate retired its
+proposals, so forced execution cannot be read as a deployed policy.
+The public executions are unrelated to the FreeInference population.
