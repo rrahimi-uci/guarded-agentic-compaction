@@ -1,6 +1,6 @@
 # ICML publication quality — 8/10 for the revised empirical paper
 
-**Recommendation on the December 3 confirmation manuscript (source `6a26d30`).** I would advocate acceptance at **8/10** on the requested scale. My earlier 6/10 applies to the manuscript at `cbae172`. The new paper identifies a cause of avoidable model work that a developer can change, measures how far that finding transfers, and shows exactly what a risk-based deployment decision costs on later records. Those claims can be checked independently. The compiler-specific originality remains closer to 6/10. An evaluator primarily looking for a new synthesis algorithm could reasonably give the overall paper 7. This is a publication-quality judgment with moderate confidence.
+**Recommendation on the December 3 confirmation manuscript (source `160a014`).** I would advocate acceptance at **8/10** on the requested scale. My earlier 6/10 applies to the manuscript at `cbae172`. The new paper identifies a cause of avoidable model work that a developer can change, measures how far that finding transfers, and shows exactly what a risk-based deployment decision costs on later records. Those claims can be checked independently. The compiler-specific originality remains closer to 6/10. An evaluator primarily looking for a new synthesis algorithm could reasonably give the overall paper 7. This is a publication-quality judgment with moderate confidence.
 
 | Question | Verified result | Effect on assessment |
 |---|---|---|
