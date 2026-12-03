@@ -60,3 +60,17 @@ def test_author_tokens_are_a_strict_subset_of_identifying_pattern() -> None:
     # byte-pinned upstream snapshot, never elsewhere.
     assert mod.IDENTIFYING.search(b"afshinrahimi/mmner")
     assert not mod.AUTHOR_TOKENS.search(b"afshinrahimi/mmner")
+
+
+def test_icml_selects_review_sources_and_omits_internal_material(tmp_path):
+    import subprocess
+    mod = _module()
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    paths = ("paper/icml/main.tex", "paper/icml/tables/glance.tex", "paper/icml/REVIEW.md",
+             "paper/icml/build/main.pdf", "paper/icml/template/example.tex", "paper/iclr/main.tex")
+    for name in paths:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    assert set(mod.tracked_files(tmp_path, "icml")) == set(paths[:2])
