@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,7 @@ def summarize(data):
             "incoming": len(arms),
             "met": sum(a["met"] for a in arms),
             "requests": sum(a["requests"] for a in arms),
-            "price_card_usd_per_1000": 1000 * sum(a["usd"] for a in arms) / len(arms),
+            "price_card_usd_per_1000": 1000 * math.fsum(a["usd"] for a in arms) / len(arms),
         }
     differences = []
     shared = losses = gains = 0
