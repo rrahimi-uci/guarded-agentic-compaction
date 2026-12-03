@@ -99,6 +99,23 @@ Table 1 on page 5 now gives the compiled, hand-written and agent-rerun decisions
 
 **Starting point on 3 December 2026.** Revision `cbae172` already reports the four parallel comparisons, the registered decisions in Table 1 and the spec-only writer inputs. The plan below reuses them. The engineering estimates assume one research engineer with part-time statistical and artifact review. The second workload remains a gated pilot.
 
+### Development decision after implementing the plan
+
+**The pilots are complete. I would stop before the proposed 12,000-episode confirmatory run on these two workloads.** In the better-controlled comparison, GitHub’s specification-written and trace-derived programs supplied identical tool results on 80/80 cases. PyPI supplied the intended input-dependent test. Its specification-written program selected the source filename, while the compiler’s proposal left that read to the model. All candidate policies met all 80 development contracts in each domain, including fallbacks. The paired risk measure provides no observed reason to change the cost-only choice here. This leaves the question of whether certification improves a consequential deployment decision open. The 6/10 rating above applies to the pinned manuscript. These exploratory results do not justify raising it to 9/10. [Development evidence and implementation](https://github.com/rrahimi-uci/guarded-agentic-compaction/pull/139)
+
+| Native tool observations on 80 development groups per domain | Candidate / parallel-rerun contracts | Estimated model cost saving |
+|---|---:|---:|
+| GitHub, both writers and forced compiler proposal, shared execution | 80 / 80 | 38.4% |
+| PyPI, specification-only writer | 80 / 79 | 53.8% |
+| PyPI, writer given discovery traces | 80 / 79 | 59.5% |
+| PyPI, forced compiler proposal | 80 / 79 | 27.0% |
+
+**What changed the interpretation.** When the GitHub agent received its precomputed observations as message text, it repeated all three reads on 42 cases and cost 18.2% more than the initial parallel reference. With native tool responses it repeated none. The later control also randomized arm order and used a fresh parallel run. Its savings are specific to that runner. On PyPI, the trace-informed writer needs approximately 4,817 uses to recover the incremental writer call at the observed cost difference, before charging for traces and calibration.
+
+**What was executed.** The pilots used 120 development groups per workload, four writer requests and 1,278 agent episodes. Recorded token usage gives about $0.384 at the pinned prices. The GitHub inventory retained 1,150 further authors whose outcomes were left unopened. On OpenHands, neither of two mined three-view candidates yielded a loop predicate on development repositories, so there was no program to evaluate on reserved repositories. The corrected historical matrix has 28 cells and preserves the prior compiled/manual decisions. An ICML-specific archive was built, checksum-verified and compiled outside Git. A separate manuscript revision packages the reporting corrections for author review.
+
+**When to revisit confirmation.** A new workload or source must give the quality test a credible opportunity to change a deployment decision compared with always choosing the cheapest simple program. The research design below records the original sample sizes, budget assumptions and stopping rules. The observed record now supports a narrower result about tool-response handling, candidate authoring cost and the limits of trace-derived bindings.
+
 ### What I verified before proposing new runs
 
 | Feasibility check | Result and consequence |
