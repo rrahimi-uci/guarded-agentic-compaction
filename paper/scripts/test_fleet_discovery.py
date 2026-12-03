@@ -61,3 +61,15 @@ def test_equal_and_per_harness_budgets_and_paired_zero():
     assert cluster_interval(
         {"one": {"only_pooled": 1, "only_local": 1, "sessions": 10}}
     ) == [0, 0]
+
+
+def test_user_turns_reset_and_do_not_cross_the_next_user_message():
+    from fleet_discovery import turn_records
+
+    session = {"session_id": "s", "user_id": "u", "harness": "h"}
+    steps = {0: "tool", 1: "user", 2: "user", 3: "tool", 4: "tool"}
+    calls = {i: [read()] for i in steps}
+    rows = turn_records(session, "week", steps, calls)
+    assert [r[0] for r in rows] == ["s:1", "s:2"]
+    assert [r[5] for r in rows] == [1, 3]
+    assert [r[-1] for r in rows] == ["missing_second_or_first_request", "eligible"]

@@ -7,7 +7,6 @@ import hashlib
 import io
 import json
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -51,13 +50,42 @@ def opening(triggers, calls):
     return json.dumps(pair, sort_keys=True, separators=(",", ":")), "eligible"
 
 
-def week_rows(start, cache):
+def turn_records(session, key, steps, calls):
+    starts = sorted(i for i in steps if steps[i] == "user")
+    records = []
+    for i, start in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else max(steps) + 1
+        pair = {
+            j: steps[start + j]
+            for j in (0, 1)
+            if start + j < end and start + j in steps
+        }
+        batches = {j: calls.get(start + j, []) for j in (0, 1)}
+        sig, reason = opening(pair, batches)
+        size = sum(j in steps for j in range(start, end))
+        records.append(
+            [
+                f"{session['session_id']}:{start}",
+                session["user_id"],
+                session["harness"],
+                key,
+                sig,
+                size,
+                reason,
+            ]
+        )
+    return records
+
+
+def week_rows(start, cache, unit):
     import fsspec
     import pyarrow.parquet as pq
     import requests
 
     key = start.isoformat()
-    path = cache / REVISION / "v2" / (key + ".json")
+    path = (
+        cache / REVISION / ("v2" if unit == "session" else "turn-v1") / (key + ".json")
+    )
     if path.exists():
         return json.loads(path.read_text())
     url = f"{BASE}/{start}_{start + timedelta(days=6)}/processed"
@@ -66,12 +94,16 @@ def week_rows(start, cache):
         def small(name):
             response = http.get(f"{url}/{name}.parquet", timeout=120)
             response.raise_for_status()
-            return pq.read_table(io.BytesIO(response.content)).to_pylist()
+            return (
+                pq.ParquetFile(io.BytesIO(response.content))
+                .read(use_threads=False)
+                .to_pylist()
+            )
 
         sessions = small("sessions")
         calls = defaultdict(lambda: defaultdict(list))
         for row in small("tool_calls"):
-            if row["step"] in (0, 1):
+            if unit == "turn" or row["step"] in (0, 1):
                 calls[row["session_id"]][row["step"]].append(row)
 
     triggers = defaultdict(dict)
@@ -80,11 +112,11 @@ def week_rows(start, cache):
     with fsspec.open(f"{url}/requests.parquet", "rb", block_size=65536) as stream:
         requests_file = pq.ParquetFile(stream)
         for batch in requests_file.iter_batches(
-            columns=["session_id", "step", "step_trigger"]
+            columns=["session_id", "step", "step_trigger"], use_threads=False
         ):
             for row in batch.to_pylist():
                 volume[row["session_id"]] += 1
-                if row["step"] in (0, 1):
+                if unit == "turn" or row["step"] in (0, 1):
                     steps = triggers[row["session_id"]]
                     if row["step"] in steps:
                         raise ValueError("Duplicate request in weekly session")
@@ -92,6 +124,9 @@ def week_rows(start, cache):
     records = []
     for session in sessions:
         sid = session["session_id"]
+        if unit == "turn":
+            records.extend(turn_records(session, key, triggers[sid], calls[sid]))
+            continue
         sig, reason = opening(triggers[sid], calls[sid])
         records.append(
             [sid, session["user_id"], session["harness"], key, sig, volume[sid], reason]
@@ -100,18 +135,17 @@ def week_rows(start, cache):
     return records
 
 
-def collect(weeks, cache, earlier=()):
+def collect(weeks, cache, unit, earlier=()):
     seen = set(earlier)
     rows = []
     duplicates = 0
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for week in pool.map(lambda w: week_rows(w, cache), weeks):
-            for row in week:
-                if row[0] in seen:
-                    duplicates += 1
-                    continue
-                seen.add(row[0])
-                rows.append(row)
+    for start in weeks:
+        for row in week_rows(start, cache, unit):
+            if row[0] in seen:
+                duplicates += 1
+                continue
+            seen.add(row[0])
+            rows.append(row)
     return rows, duplicates
 
 
@@ -207,19 +241,24 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--frozen-sha256")
+    parser.add_argument("--unit", choices=["session", "turn"], default="session")
     args = parser.parse_args()
     frozen_path = args.evidence / "catalogue.json"
-    early, duplicates = collect(WEEKS[:8], args.cache)
+    early, duplicates = collect(WEEKS[:8], args.cache, args.unit)
     catalogue = select(early)
     if args.phase == "discovery":
         save(frozen_path, catalogue)
         save(
             args.evidence / "discovery.json",
             {
-                "sessions": len(early),
+                ("sessions" if args.unit == "session" else "user_turns"): len(early),
                 "accounts": len({r[1] for r in early}),
                 "harnesses": sorted({r[2] for r in early}),
-                "duplicate_sessions": duplicates,
+                (
+                    "duplicate_sessions"
+                    if args.unit == "session"
+                    else "duplicate_turns"
+                ): duplicates,
                 "counts": Counter(r[-1] for r in early),
             },
         )
@@ -228,9 +267,15 @@ def main():
         parser.error("Supply the published SHA-256 of the frozen catalogue")
     if json.loads(frozen_path.read_text()) != catalogue:
         raise ValueError("Catalogue differs from earlier records")
-    later, duplicates = collect(WEEKS[8:], args.cache, [r[0] for r in early])
+    later, duplicates = collect(WEEKS[8:], args.cache, args.unit, [r[0] for r in early])
     results = score(later, catalogue, {r[1] for r in early})
-    results["duplicate_sessions"] = duplicates
+    if args.unit == "turn":
+        for dim in ("total", "week", "account", "harness", "account_history"):
+            for counts in results[dim].values():
+                counts["user_turns"] = counts.pop("sessions")
+    results["duplicate_sessions" if args.unit == "session" else "duplicate_turns"] = (
+        duplicates
+    )
     save(args.evidence / "evaluation.json", results)
 
 

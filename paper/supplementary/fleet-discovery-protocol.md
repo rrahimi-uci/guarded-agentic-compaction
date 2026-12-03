@@ -21,3 +21,7 @@ Source: https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trac
 ### Request-volume sensitivity
 
 Before reading later partitions, also fix an optimistic request-count calculation. Count all observed model requests in the later unique sessions. For each catalogue, report twice its matching sessions divided by that request count, assuming both opening requests could be eliminated, zero replacement overhead and identical continuation. This bounds the two opening requests directly addressed by this policy under those assumptions. It does not bound all possible changes in model behavior or measure billing. Report the same calculation for every eligible opening without a catalogue.
+
+### Exploratory change of unit
+
+The registered primary unit is the session. As a separately labelled sensitivity, reset the opening on every observed user-triggered request, stopping a turn at the next user-triggered request. Apply identical support, ranking, comparison and bootstrap rules to these turns. Preserve distinct units, and count requests only inside the defined turns. An opening still needs two consecutive model steps with one successful visible Read per step. The source product can group unrelated tasks within one long-running session. This analysis tests that boundary choice. It was added after discovery and the launch of primary held-out acquisition.
