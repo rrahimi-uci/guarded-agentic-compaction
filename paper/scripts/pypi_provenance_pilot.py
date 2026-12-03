@@ -7,6 +7,7 @@ import hashlib
 import heapq
 import json
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from urllib.parse import quote
 
@@ -33,30 +34,38 @@ def save(path: Path, value) -> None:
     temp.replace(path)
 
 
-def fetch(url, *, accept="application/json", optional=False):
-    with requests.Session() as session:
-        session.mount("https://", HTTPAdapter(max_retries=Retry(
-            total=3, backoff_factor=0.5, status_forcelist=(429, 500, 502, 503, 504)
-        )))
-        r = session.get(url, headers={"Accept": accept}, timeout=(10, 45))
-        if r.status_code != 404 or not optional:
-            r.raise_for_status()
-        return r.status_code, (r.json() if r.ok else None), digest(r.content)
+def http_session():
+    session = requests.Session()
+    session.mount("https://", HTTPAdapter(max_retries=Retry(
+        total=3, backoff_factor=0.5, status_forcelist=(429, 500, 502, 503, 504)
+    )))
+    return session
 
 
-def capture(name: str, directory: Path) -> None:
+def fetch(url, *, accept="application/json", optional=False, session=None):
+    if session is None:
+        with http_session() as managed:
+            return fetch(url, accept=accept, optional=optional, session=managed)
+    r = session.get(url, headers={"Accept": accept}, timeout=(10, 45))
+    if r.status_code != 404 or not optional:
+        r.raise_for_status()
+    return r.status_code, (r.json() if r.ok else None), digest(r.content)
+
+
+def capture(name: str, directory: Path, *, session=None) -> None:
+    request = partial(fetch, session=session)
     path = directory / "cases" / (name + ".json")
     if path.exists():
         return
     project = quote(name, safe="")
-    status, latest, latest_hash = fetch(f"https://pypi.org/pypi/{project}/json", optional=True)
+    status, latest, latest_hash = request(f"https://pypi.org/pypi/{project}/json", optional=True)
     if status == 404:
         save(path, {"project": name, "status": "missing_project", "latest_hash": latest_hash})
         return
     version = latest["info"]["version"]
     release_path = f"{project}/{quote(version, safe='')}"
-    _, release, release_hash = fetch(f"https://pypi.org/pypi/{release_path}/json")
-    _, simple, index_hash = fetch(f"https://pypi.org/simple/{project}/", accept=SIMPLE)
+    _, release, release_hash = request(f"https://pypi.org/pypi/{release_path}/json")
+    _, simple, index_hash = request(f"https://pypi.org/simple/{project}/", accept=SIMPLE)
     files = [{k: f[k] for k in ("filename", "packagetype", "core-metadata") if k in f}
              for f in release["urls"]]
     names = {f["filename"] for f in files}
@@ -68,7 +77,7 @@ def capture(name: str, directory: Path) -> None:
         if file["packagetype"] != "sdist":
             continue
         url = f"https://pypi.org/integrity/{release_path}/{quote(filename, safe='')}/provenance"
-        status, result, raw_hash = fetch(url, optional=True)
+        status, result, raw_hash = request(url, optional=True)
         provenance[filename] = {
             "http": status, "raw_sha256": raw_hash,
             "publishers": [b["publisher"] for b in result["attestation_bundles"]] if result else [],

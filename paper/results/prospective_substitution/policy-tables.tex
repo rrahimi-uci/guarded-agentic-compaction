@@ -1,0 +1,18 @@
+\begin{center}\begin{tabular}{llrrrrl}
+\toprule Project & Age & Calibration errors/$n$ & Upper (\%) & Later errors/$n$ & Later upper (\%) & Frozen action\\\midrule
+kubernetes & 1d & 33/730 & 6.45 & 22/538 & 6.31 & refresh\\
+kubernetes & 7d & 12/608 & 3.56 & 10/448 & 4.24 & reuse\\
+kubernetes & 30d & 5/468 & 2.61 & 3/354 & 2.61 & reuse\\
+scikit-learn & 1d & 80/744 & 13.42 & 59/458 & 16.60 & refresh\\
+scikit-learn & 7d & 17/512 & 5.44 & 10/295 & 6.40 & refresh\\
+scikit-learn & 30d & 3/320 & 2.89 & 4/207 & 5.16 & reuse\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{lrrrrr}
+\toprule Policy & Reads avoided & Wrong statuses & Avoided (\%) & Wrong/incoming (\%) & Wrong/reused (\%)\\\midrule
+Always refresh & 0 & 0 & 0.00 & 0.00 & ---\\
+Always reuse & 2300 & 108 & 100.00 & 4.70 & 4.70\\
+Reuse at age $\geq 7$ days & 1304 & 27 & 56.70 & 1.17 & 2.07\\
+Reuse at age 30 days & 561 & 7 & 24.39 & 0.30 & 1.25\\
+Empirical risk & 1842 & 49 & 80.09 & 2.13 & 2.66\\
+Confidence bound & 1009 & 17 & 43.87 & 0.74 & 1.68\\
+\bottomrule\end{tabular}\end{center}
