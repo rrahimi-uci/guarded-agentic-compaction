@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import binomtest
+from scipy.stats import beta, binomtest
 
 from prospective_status import (
     AGES,
@@ -200,6 +201,9 @@ def status_summary(cal, test, frozen):
                 "n": len(l),
                 "k": sum(l),
                 "risk": sum(l) / len(l) if l else None,
+                "evaluation_upper_simultaneous": 1.0
+                if sum(l) == len(l)
+                else float(beta.ppf(1 - 0.1 / 6, sum(l) + 1, len(l) - sum(l))),
             }
     rules = {
         "fresh": set(),
@@ -237,9 +241,21 @@ def verify_cohorts(directory):
             (r["id"], r["order"]) for r in expected
         ]:
             raise ValueError(f"Receipt identifiers or arm orders changed in {label}")
+    with gzip.open(directory / "status-selection.json.gz", "rb") as file:
+        inventory_bytes = file.read()
+    expected_digest = (directory / "status-selection.sha256").read_text().strip()
+    if hashlib.sha256(inventory_bytes).hexdigest() != expected_digest:
+        raise ValueError("Status selection digest mismatch")
+    inventory = json.loads(inventory_bytes)
     with gzip.open(directory / "status-histories.json.gz", "rt") as file:
         histories = json.load(file)
     for phase in ("calibration", "evaluation"):
+        selected = [
+            {k: r[k] for k in ("created", "author", "number", "repo")}
+            for r in inventory[phase]
+        ]
+        if selected != [r["group"] for r in histories[phase]]:
+            raise ValueError(f"History groups differ from selection in {phase}")
         measured = [measure_history(r["group"], r["history"]) for r in histories[phase]]
         if measured != read(directory / f"{phase}-rows.json"):
             raise ValueError(f"Status outcomes differ from timelines in {phase}")
