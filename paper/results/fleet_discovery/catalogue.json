@@ -1,0 +1,112 @@
+{
+  "discovery_harnesses": {
+    "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]": [
+      "kilo",
+      "opencode"
+    ],
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\",\"offset\":\"<num>\"}]]": [
+      "kilo",
+      "opencode"
+    ],
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]": [
+      "kilo",
+      "opencode"
+    ],
+    "[[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]": [
+      "oh-my-pi"
+    ],
+    "[[\"read\",{\"path\":\"<path>\"}],[\"read\",{\"path\":\"<path>\"}]]": [
+      "oh-my-pi",
+      "pi"
+    ]
+  },
+  "local": [
+    [
+      "opencode",
+      "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]"
+    ],
+    [
+      "pi",
+      "[[\"read\",{\"path\":\"<path>\"}],[\"read\",{\"path\":\"<path>\"}]]"
+    ],
+    [
+      "oh-my-pi",
+      "[[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]"
+    ],
+    [
+      "kilo",
+      "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]"
+    ],
+    [
+      "kilo",
+      "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]"
+    ]
+  ],
+  "per_harness": {
+    "kilo": [
+      "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]",
+      "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]"
+    ],
+    "oh-my-pi": [
+      "[[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]"
+    ],
+    "opencode": [
+      "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]"
+    ],
+    "pi": [
+      "[[\"read\",{\"path\":\"<path>\"}],[\"read\",{\"path\":\"<path>\"}]]"
+    ]
+  },
+  "pooled": [
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\",\"offset\":\"<num>\"}]]",
+    "[[\"read\",{\"path\":\"<path>\"}],[\"read\",{\"path\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]",
+    "[[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]"
+  ],
+  "seen": [
+    "[[\"find\",{\"_i\":\"<str>\",\"paths\":\"<list>\"}],[\"read\",{\"_i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"glob\",{\"i\":\"<path>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<path>\",\"path\":\"<path>\"}]]",
+    "[[\"glob\",{\"i\":\"<path>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"glob\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"glob\",{\"path\":\"<path>\",\"pattern\":\"<path>\"}],[\"glob\",{\"path\":\"<path>\",\"pattern\":\"<path>\"}]]",
+    "[[\"glob\",{\"path\":\"<path>\",\"pattern\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]",
+    "[[\"glob\",{\"pattern\":\"<path>\"}],[\"glob\",{\"pattern\":\"<path>\"}]]",
+    "[[\"glob\",{\"pattern\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]",
+    "[[\"grep\",{\"i\":\"<str>\",\"path\":\"<path>\",\"pattern\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"grep\",{\"i\":\"<str>\",\"path\":\"<path>\",\"pattern\":\"<str>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"grep\",{\"include\":\"<path>\",\"pattern\":\"<path>\"}],[\"glob\",{\"pattern\":\"<path>\"}]]",
+    "[[\"grep\",{\"include\":\"<path>\",\"pattern\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\"}]]",
+    "[[\"grep\",{\"include\":\"<path>\",\"pattern\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]",
+    "[[\"grep\",{\"include\":\"<path>\",\"pattern\":\"<str>\"}],[\"grep\",{\"include\":\"<path>\",\"pattern\":\"<str>\"}]]",
+    "[[\"grep\",{\"limit\":\"<num>\",\"path\":\"<path>\",\"pattern\":\"<path>\"}],[\"grep\",{\"limit\":\"<num>\",\"path\":\"<path>\",\"pattern\":\"<str>\"}]]",
+    "[[\"grep\",{\"path\":\"<path>\",\"pattern\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]",
+    "[[\"grep\",{\"path\":\"<path>\",\"pattern\":\"<str>\"}],[\"grep\",{\"path\":\"<path>\",\"pattern\":\"<str>\"}]]",
+    "[[\"grep\",{\"path\":\"<str>\",\"pattern\":\"<str>\"}],[\"read\",{\"limit\":\"<num>\",\"offset\":\"<num>\",\"path\":\"<path>\"}]]",
+    "[[\"read\",{\"_i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"_i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"glob\",{\"pattern\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"grep\",{\"include\":\"<path>\",\"path\":\"<path>\",\"pattern\":\"<str>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"grep\",{\"path\":\"<path>\",\"pattern\":\"<str>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"glob\",{\"pattern\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"grep\",{\"include\":\"<path>\",\"path\":\"<path>\",\"pattern\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"grep\",{\"path\":\"<path>\",\"pattern\":\"<path>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\",\"limit\":\"<num>\",\"offset\":\"<num>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\",\"offset\":\"<num>\"}]]",
+    "[[\"read\",{\"filePath\":\"<path>\"}],[\"read\",{\"filePath\":\"<path>\"}]]",
+    "[[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"grep\",{\"case\":\"<bool>\",\"i\":\"<str>\",\"paths\":\"<path>\",\"pattern\":\"<str>\"}]]",
+    "[[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}],[\"read\",{\"i\":\"<str>\",\"path\":\"<path>\"}]]",
+    "[[\"read\",{\"limit\":\"<num>\",\"offset\":\"<num>\",\"path\":\"<path>\"}],[\"read\",{\"limit\":\"<num>\",\"offset\":\"<num>\",\"path\":\"<path>\"}]]",
+    "[[\"read\",{\"limit\":\"<num>\",\"path\":\"<path>\"}],[\"read\",{\"limit\":\"<num>\",\"offset\":\"<num>\",\"path\":\"<path>\"}]]",
+    "[[\"read\",{\"path\":\"<path>\"}],[\"read\",{\"path\":\"<path>\"}]]",
+    "[[\"read_file\",{\"endLine\":\"<num>\",\"filePath\":\"<path>\",\"startLine\":\"<num>\"}],[\"read_file\",{\"endLine\":\"<num>\",\"filePath\":\"<path>\",\"startLine\":\"<num>\"}]]",
+    "[[\"read_file\",{\"limit\":\"<num>\",\"offset\":\"<num>\",\"path\":\"<path>\"}],[\"read_file\",{\"limit\":\"<num>\",\"offset\":\"<num>\",\"path\":\"<path>\"}]]",
+    "[[\"read_file\",{\"path\":\"<path>\",\"task_progress\":\"<path>\"}],[\"list_files\",{\"path\":\"<path>\",\"task_progress\":\"<path>\"}]]",
+    "[[\"read_file\",{\"path\":\"<path>\"}],[\"list_files\",{\"path\":\"<path>\"}]]",
+    "[[\"read_file\",{\"path\":\"<path>\"}],[\"read_file\",{\"offset\":\"<num>\",\"path\":\"<path>\"}]]",
+    "[[\"read_file\",{\"path\":\"<path>\"}],[\"read_file\",{\"path\":\"<path>\"}]]",
+    "[[\"search_files\",{\"limit\":\"<num>\",\"path\":\"<path>\",\"pattern\":\"<path>\",\"target\":\"<str>\"}],[\"search_files\",{\"limit\":\"<num>\",\"path\":\"<path>\",\"pattern\":\"<path>\",\"target\":\"<str>\"}]]",
+    "[[\"search_files\",{\"path\":\"<path>\",\"regex\":\"<path>\"}],[\"read_file\",{\"path\":\"<path>\"}]]",
+    "[[\"search_files\",{\"pattern\":\"<path>\",\"target\":\"<str>\"}],[\"read_file\",{\"path\":\"<path>\"}]]"
+  ]
+}

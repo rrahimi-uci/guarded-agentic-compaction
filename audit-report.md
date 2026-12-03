@@ -16,6 +16,14 @@
 
 ---
 
+## Fleet discovery follow-up — 8/10 after the production-trace study
+
+Pooling actual earlier production traces found additional recurring reads, but a frequency miner found them without compiling a program. On 10,785 later released sessions the pooled and harness-specific lists matched 95 and 81 under identical entry budgets. The 14 additional matches amount to 0.130 percentage points (95% account-cluster interval 0.055–0.226). Counting two model requests for each match yields at most 28 incremental opening requests among 973,565 later requests under an unchanged continuation. In an exploratory turn-level sensitivity, pooling matched 770/73,630 turns versus 621 under the same budget; the interval includes zero. A 22-entry local catalogue matched 934. Results cover read-only opening shapes in one provider's trace.
+
+**Updated judgment.** The production evidence improves external validity and narrows the claim about the value of scale. A large fleet supplied more evidence for a small set of recurring openings. It did not establish runnable code, net savings, or superiority over a coding model with the same discovery data. The next decision is whether a replayable environment has enough eligible traffic to justify the matched execution study. It must expose actual arguments, outcomes and prices, including review effort and fallback. The existing GitHub and PyPI pilot results still apply. [Study methods and complete results](paper/results/fleet_discovery/README.md)
+
+---
+
 ## Historical audit — 6/10 at manuscript revision cbae172
 
 The following review, plan and pilot stop decision document the earlier revision. Scores and proposed milestones below apply to that earlier version.
