@@ -40,7 +40,11 @@ def opening(triggers, calls):
             return None, "outside_visible_read_category"
         if row["outcome"] != "ok" or not row["arguments_skeleton"]:
             return None, "missing_success_or_skeleton"
-        skeleton = json.loads(row["arguments_skeleton"])
+        try:
+            skeleton = json.loads(row["arguments_skeleton"])
+        except json.JSONDecodeError:
+            # The release marks an unavailable argument skeleton as <unparsed>.
+            return None, "missing_success_or_skeleton"
         if skeleton is None:
             return None, "missing_success_or_skeleton"
         pair.append([row["name"], skeleton])
@@ -53,7 +57,7 @@ def week_rows(start, cache):
     import requests
 
     key = start.isoformat()
-    path = cache / REVISION / (key + ".json")
+    path = cache / REVISION / "v2" / (key + ".json")
     if path.exists():
         return json.loads(path.read_text())
     url = f"{BASE}/{start}_{start + timedelta(days=6)}/processed"
@@ -71,6 +75,7 @@ def week_rows(start, cache):
                 calls[row["session_id"]][row["step"]].append(row)
 
     triggers = defaultdict(dict)
+    volume = Counter()
     # Fetch only three columns, avoiding the large cache-block vectors.
     with fsspec.open(f"{url}/requests.parquet", "rb", block_size=65536) as stream:
         requests_file = pq.ParquetFile(stream)
@@ -78,6 +83,7 @@ def week_rows(start, cache):
             columns=["session_id", "step", "step_trigger"]
         ):
             for row in batch.to_pylist():
+                volume[row["session_id"]] += 1
                 if row["step"] in (0, 1):
                     steps = triggers[row["session_id"]]
                     if row["step"] in steps:
@@ -87,7 +93,9 @@ def week_rows(start, cache):
     for session in sessions:
         sid = session["session_id"]
         sig, reason = opening(triggers[sid], calls[sid])
-        records.append([sid, session["user_id"], session["harness"], key, sig, reason])
+        records.append(
+            [sid, session["user_id"], session["harness"], key, sig, volume[sid], reason]
+        )
     save(path, records)
     return records
 
@@ -112,7 +120,7 @@ def select(rows):
     authors = defaultdict(set)
     by_signature = Counter()
     users = defaultdict(set)
-    for _, account, harness, _, sig, _ in rows:
+    for _, account, harness, _, sig, _, _ in rows:
         if sig:
             counts[harness, sig] += 1
             by_signature[sig] += 1
@@ -149,7 +157,7 @@ def score(rows, frozen, earlier_accounts):
     grouped = defaultdict(lambda: defaultdict(Counter))
     matches = defaultdict(Counter)
     anonymous = {}
-    for sid, account, harness, week, sig, reason in rows:
+    for _, account, harness, week, sig, requests, _ in rows:
         if not account:
             raise ValueError(
                 "Missing account ID prevents registered clustered analysis"
@@ -158,6 +166,7 @@ def score(rows, frozen, earlier_accounts):
         p, l = sig in pooled, (harness, sig) in local
         counts = {
             "sessions": 1,
+            "requests": requests,
             "eligible": int(sig is not None),
             "pooled": int(p),
             "local": int(l),
