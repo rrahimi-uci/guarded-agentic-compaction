@@ -1,4 +1,4 @@
-"""Build the anonymous supplementary archive for the ICLR 2027 submission.
+"""Build the anonymous supplementary archive for the ICLR or ICML 2027 manuscript.
 
 The archive holds the tracked sources, protocols, retained result files, scripts,
 and paper sources needed to regenerate every provider-free number in the paper,
@@ -57,6 +57,7 @@ AUTHOR_TOKENS = re.compile(rb"(?i)rezarahimi|reza\.rahimi|reza rahimi|rrahimi|ja
 # identifying token to a neutral placeholder without changing code paths that the
 # regeneration commands depend on.
 SCRUBS = (
+    (re.compile(r"/private/tmp/claude-[0-9]+/-Users-rezarahimi-[A-Za-z0-9_./-]+/scratchpad"), "/ARCHIVE_SCRATCH"),
     (re.compile(r"/Users/rezarahimi/[^\s\"']*?(?=/paper/|/src/|/benchmarks/|\"|'|\s)"), "/ARCHIVE_ROOT"),
     (re.compile(r"/Users/rezarahimi"), "/ARCHIVE_ROOT"),
     (re.compile(r"github\.com/rrahimi-uci/guarded-agentic-compaction"), "github.com/ANONYMIZED/guarded-agentic-compaction"),
@@ -159,11 +160,27 @@ requires one, and every protocol in `paper/supplementary/` states its decision r
 """
 
 
-def tracked_files() -> list[str]:
-    out = subprocess.run(["git", "ls-files"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+ICML_README = """# Supplementary material for Compile or Refuse
+
+The anonymized manuscript sources are in `paper/icml/`. Build from this archive
+with `bash paper/icml/build.sh`. Verify the unpacked evidence with
+`shasum -a 256 -c MANIFEST.sha256` from the archive root.
+The protocols are in `paper/supplementary/`, group outcomes in `paper/results/`,
+and offline analysis drivers in `paper/scripts/`. The historical review notes
+and source repository history are excluded.
+"""
+
+
+def tracked_files(root: Path = ROOT, venue: str = "iclr") -> list[str]:
+    out = subprocess.run(["git", "ls-files"], cwd=root, check=True, capture_output=True, text=True).stdout
     files = []
     for line in out.splitlines():
-        if not line.startswith(INCLUDE_PREFIXES):
+        if venue == "icml" and line.startswith("paper/icml/"):
+            if line.startswith(("paper/icml/template/", "paper/icml/build/")) or Path(line).name in {"REVIEW.md", "README.md"}:
+                continue
+        elif venue == "icml" and line.startswith("paper/iclr/"):
+            continue
+        elif not line.startswith(INCLUDE_PREFIXES):
             continue
         if line.startswith(EXCLUDE_PREFIXES) or line.endswith(EXCLUDE_SUFFIXES):
             continue
@@ -185,15 +202,23 @@ def scrub_text(data: bytes) -> bytes:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--venue", choices=("iclr", "icml"), default="iclr")
+    parser.add_argument("--source-root", type=Path, default=ROOT)
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    files = tracked_files()
+    root = args.source_root.resolve()
+    slug = f"gac-{args.venue}2027-supplementary"
+    if args.out is None:
+        args.out = root / "paper" / args.venue / "build" / f"{slug}.zip"
+    files = tracked_files(root, args.venue)
+    if f"paper/{args.venue}/main.tex" not in files:
+        parser.error(f"Source checkout lacks the tracked {args.venue.upper()} manuscript")
     with tempfile.TemporaryDirectory(prefix="gac-supplementary-") as tmp:
-        stage = Path(tmp) / "gac-iclr2027-supplementary"
+        stage = Path(tmp) / slug
         stage.mkdir()
         scrubbed = 0
         for rel in files:
-            src = ROOT / rel
+            src = root / rel
             if not src.is_file():
                 continue
             dst = stage / rel
@@ -205,7 +230,7 @@ def main() -> int:
                     scrubbed += 1
                 data = cleaned
             dst.write_bytes(data)
-        (stage / "README-REVIEWERS.md").write_text(README, encoding="utf-8")
+        (stage / "README-REVIEWERS.md").write_text(ICML_README if args.venue == "icml" else README, encoding="utf-8")
         # Verify: no identifying string survives anywhere, including binaries.
         offenders = []
         for path in sorted(stage.rglob("*")):
