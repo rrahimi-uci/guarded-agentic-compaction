@@ -1,7 +1,5 @@
 """Boundary cases that can change the pilot's deployment decision."""
 
-from pathlib import Path
-
 import pytest
 
 import substitution_pilot_agent as agent
@@ -66,3 +64,28 @@ def test_timeout_retained_in_quality_and_excluded_from_complete_pair_cost():
 
 def test_issue_type_bound_changes_sides():
     assert upper(3, 200, .1 / 11) < .05 < upper(3, 199, .1 / 11)
+
+
+def test_evidence_captures_all_development_arms_and_preserves_independent_execution():
+    from pathlib import Path
+    from pypi_provenance_pilot import read
+    from substitution_pilot_report import summarize
+    root = Path(__file__).resolve().parents[1] / "results/substitution_development"
+    for domain in ("pypi", "github"):
+        evidence = read(root / f"{domain}.json")
+        assert len({r["id"] for r in evidence["rows"]}) == 120
+        summary = summarize(evidence)
+        assert summary["comparisons"]["native_spec"]["completed_pairs"] == 80
+        assert summary["comparisons"]["native_spec"]["losses"] == 0
+        aliases = [r["aliases"] for r in evidence["rows"] if r["split"] != "train"]
+        if domain == "github":
+            assert all(a["native_forced"] == "native_spec" for a in aliases)
+        else:
+            assert all("native_forced" not in a for a in aliases)
+
+
+def test_resume_rejects_mismatched_receipt_identity(tmp_path, case):
+    from pypi_provenance_pilot import save
+    save(tmp_path / "control" / "a.json", {"model": "m", "receipt_hash": "different"})
+    with pytest.raises(ValueError, match="receipt identity"):
+        agent.run_case(None, "m", tmp_path, "pypi", "a", case, arm="control")

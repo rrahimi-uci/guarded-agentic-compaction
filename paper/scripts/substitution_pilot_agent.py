@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -82,12 +83,18 @@ def request_cost(response, model):
 def run_case(client, model, directory, domain, key, case, *, arm="parallel", prefix=None, native=False):
     path = directory / arm / (str(key) + ".json")
     record_hash = digest(json.dumps(case, sort_keys=True).encode())
+    receipt_hash = digest(json.dumps({"domain": domain, "arm": arm, "native": native, "prefix": prefix,
+                                      "tools": tools_for(domain), "instructions": PR.prompt if domain == "github" else PYPI_PROMPT},
+                                     sort_keys=True).encode())
     if path.exists():
         old = read(path)
+        if old.get("receipt_hash") != receipt_hash:
+            raise ValueError("Existing run lacks this receipt identity. Use a fresh output directory.")
         if old["model"] != model or old["case_hash"] != record_hash:
             raise ValueError("Run identity changed")
         return old
-    result = {"case_hash": record_hash, "model": model, "id": key, "turns": [], "costs": [],
+    started = time.monotonic()
+    result = {"receipt_hash": receipt_hash, "case_hash": record_hash, "model": model, "id": key, "turns": [], "costs": [],
               "answer": None, "contract_met": False, "arm": arm, "status": "running"}
     if case.get("status") == "missing_project":
         result["status"] = "unavailable"
@@ -139,6 +146,7 @@ def run_case(client, model, directory, domain, key, case, *, arm="parallel", pre
     except Exception as exc:
         result["status"] = type(exc).__name__
         result["http_status"] = getattr(exc, "status_code", None)
+    result["wall_seconds"] = time.monotonic() - started
     save(path, result)
     return result
 

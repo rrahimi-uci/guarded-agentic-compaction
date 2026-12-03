@@ -1,0 +1,6807 @@
+{
+  "compiler": {
+    "parallel": {
+      "artifacts": [],
+      "candidates": [],
+      "config_digest": "7f60f611c829",
+      "groups": 120,
+      "mining_report": "GRC compile report\n──────────────────\ncandidates mined        0\nartifacts emitted       0\nrejections by stage     {}\nwindows accepted        0\nwindows blocked         {'too_few_boundaries': 120}\nblocked by tool         {}",
+      "proposals": [],
+      "rejection_by_stage": {},
+      "source": "parallel",
+      "split_sizes": [
+        40,
+        20,
+        60
+      ],
+      "statuses": {
+        "completed": 120
+      },
+      "traced": 120
+    },
+    "sequential": {
+      "artifacts": [],
+      "candidates": [
+        {
+          "artifact": null,
+          "candidate_id": "cand-00-a1de3856bb6c",
+          "notes": {
+            "branch": "none",
+            "branch_alternatives": 0,
+            "branch_atoms": 0,
+            "branch_p": null,
+            "candidate_selection": "frozen_before_calibration",
+            "composite": "synthesized",
+            "composite_name": "compiled_pr_get_record_2bd34511a8",
+            "gate_calibration_reasons": {},
+            "gate_calibration_samples": 60,
+            "gate_calibration_unproductive": 0,
+            "gate_calibration_violations": 0,
+            "gate_dev_reasons": {
+              "perturbation_unproductive": 11
+            },
+            "gate_dev_samples": 40,
+            "gate_dev_unproductive": 11,
+            "gate_dev_violations": 0,
+            "n_alternative_bindings": 99,
+            "n_alternative_loop_predicates": 0,
+            "n_steps": 3
+          },
+          "rejected": "gate_retire:protocol=frozen_external_model; no admissible threshold: tightest attainable Clopper-Pearson upper bound is 0.075 > alpha=0.05; more calibration groups (or zero observed violations) are required; grid rows: [{'eta': 0.02, 'n': 0, 'violations': 0, 'upper': 1.0, 'coverage': 0.0}, {'eta': 0.05, 'n': 0, 'violations': 0, 'upper': 1.0, 'coverage': 0.0}, {'eta': 0.08, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.11, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.14, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.17, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.2, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.25, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.3, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.4, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.5, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}]",
+          "removed_requests": 3.0,
+          "stage": "calibrated",
+          "support_days": 1,
+          "support_groups": 40,
+          "tools": [
+            "pr_get_record",
+            "pr_get_merge_status",
+            "pr_get_discussion"
+          ]
+        }
+      ],
+      "config_digest": "7f60f611c829",
+      "groups": 120,
+      "mining_report": "GRC compile report\n──────────────────\ncandidates mined        1\nartifacts emitted       0\nrejections by stage     {'calibrate:retire': 1}\nwindows accepted        80\nwindows blocked         {'non_prefix_runtime': 40}\nblocked by tool         {}\n  [calibrated  ] pr_get_record/pr_get_merge_status/pr_get_discussion supp=40 k=3.0  REJECTED: gate_retire:protocol=frozen_external_model; no admissible threshold: tightest attainable Clopper-Pearson upper bound is 0.075 > alpha=0.05; more calibration groups (or zero observed violations) are required; grid rows: [{'eta': 0.02, 'n': 0, 'violations': 0, 'upper': 1.0, 'coverage': 0.0}, {'eta': 0.05, 'n': 0, 'violations': 0, 'upper': 1.0, 'coverage': 0.0}, {'eta': 0.08, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.11, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.14, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.17, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.2, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.25, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.3, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.4, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}, {'eta': 0.5, 'n': 60, 'violations': 0, 'upper': 0.0754, 'coverage': 1.0}]",
+      "proposals": [
+        {
+          "id": "cand-00-a1de3856bb6c",
+          "program": {
+            "composite": null,
+            "library_version": "T-v1",
+            "outputs": {
+              "pr": {
+                "kind": "expr",
+                "ops": [],
+                "source": "pr"
+              },
+              "pr2": {
+                "kind": "expr",
+                "ops": [],
+                "source": "pr2"
+              },
+              "pr3": {
+                "kind": "expr",
+                "ops": [],
+                "source": "pr3"
+              }
+            },
+            "removed_requests": 3.0,
+            "steps": [
+              {
+                "args": {
+                  "record_number": {
+                    "kind": "expr",
+                    "ops": [],
+                    "source": "z.record_number"
+                  }
+                },
+                "kind": "call",
+                "schema_version": null,
+                "tool": "pr_get_record",
+                "var": "pr",
+                "when": null
+              },
+              {
+                "args": {
+                  "record_number": {
+                    "kind": "expr",
+                    "ops": [],
+                    "source": "pr.record_number"
+                  }
+                },
+                "kind": "call",
+                "schema_version": null,
+                "tool": "pr_get_merge_status",
+                "var": "pr2",
+                "when": null
+              },
+              {
+                "args": {
+                  "limit": {
+                    "kind": "const",
+                    "value": 3
+                  },
+                  "record_number": {
+                    "kind": "expr",
+                    "ops": [],
+                    "source": "pr.record_number"
+                  }
+                },
+                "kind": "call",
+                "schema_version": null,
+                "tool": "pr_get_discussion",
+                "var": "pr3",
+                "when": null
+              }
+            ],
+            "theta": [
+              "record_number"
+            ],
+            "tools": [
+              "pr_get_record",
+              "pr_get_merge_status",
+              "pr_get_discussion"
+            ]
+          }
+        }
+      ],
+      "rejection_by_stage": {
+        "calibrate:retire": 1
+      },
+      "source": "sequential",
+      "split_sizes": [
+        40,
+        20,
+        60
+      ],
+      "statuses": {
+        "completed": 120
+      },
+      "traced": 120
+    }
+  },
+  "rows": [
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 901,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001586
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2029,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 150,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002779
+        }
+      },
+      "case_sha256": "2ce7c38d945896ec369a8ed34f6521d76cabb67441a144b6c8af6112f8a8e64b",
+      "id": 45367,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 907,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 179,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001802
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2032,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 172,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028920000000000004
+        }
+      },
+      "case_sha256": "07ac05d87de8ff15b20210c9b9efed60291389814ded2aa9b5cc5d240ebfe1f1",
+      "id": 45369,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 911,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001621
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2067,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 178,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002957
+        }
+      },
+      "case_sha256": "bd0a874b3bd675154526eaf979bc6b6de0ef8ee6bba8de02ce4cc5627bbd67b4",
+      "id": 45370,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 836,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 180,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017360000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1957,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002652
+        }
+      },
+      "case_sha256": "2c09a85ac8ba9ff576f656ffd49a00bb54a5f7c17d03aa4494119f081e7ab316",
+      "id": 45371,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 820,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 131,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001475
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1927,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 123,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002542
+        }
+      },
+      "case_sha256": "656a3e29b8f85ea96b77e7f3e33b01b8df577b67cc50724995c638444ab695c7",
+      "id": 45374,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 887,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001732
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2022,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 144,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002742
+        }
+      },
+      "case_sha256": "e84877c1191308cda5ebb6dd3c0f52563727d3cd5ee2e7d4cf2fac70b8105aaa",
+      "id": 45379,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 885,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 150,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016350000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2008,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 141,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027130000000000004
+        }
+      },
+      "case_sha256": "776df894dec31de080fe0838df53aae7b5c9761393fe963531448ace27b77f12",
+      "id": 45382,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 864,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 164,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016840000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1983,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 135,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002658
+        }
+      },
+      "case_sha256": "5afe0273956f8f13779310c2b9c70ae82c7a4df0bc2ae60586afe51eb398bc68",
+      "id": 45385,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 920,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015450000000000001
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2064,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 117,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002649
+        }
+      },
+      "case_sha256": "8cd765866cda7ec9f2587fcc02f810648ebba844889a84303b89b6915a0462d5",
+      "id": 45386,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 897,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 136,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001577
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2034,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 181,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00029390000000000004
+        }
+      },
+      "case_sha256": "ba2e599f24543d4e440f7baedea8fbdeb2fe58be4fc4c6b75a41e61da85bbc08",
+      "id": 45388,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1130,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 138,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00018200000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2254,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 165,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003079
+        }
+      },
+      "case_sha256": "f5437016f701c4dc86711b83e23fc686d8bffe7f12d5192b778c33b3ab8f8f8d",
+      "id": 45389,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 890,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 148,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000163
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2019,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 140,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002719
+        }
+      },
+      "case_sha256": "71c4e8297a9352aca80e0e37c2896e863fd1de9604f008274623a80619d5f10c",
+      "id": 45401,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1307,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 174,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002177
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2461,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 185,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003386
+        }
+      },
+      "case_sha256": "675932fbd683b0063ff537a82d64afc64452e0d299fc2a43d3f717b4d37d65d6",
+      "id": 45402,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1098,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 158,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00018880000000000004
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2217,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 164,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003037
+        }
+      },
+      "case_sha256": "6cc718d726d6b3a9477e84b072a208b30065fd54a950688743f609fe21c37c5a",
+      "id": 45413,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1092,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 172,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001952
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2203,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00029780000000000003
+        }
+      },
+      "case_sha256": "b3e65b35503b83b3b18e08be8d146b2727215c9cd827beae8016af6499c280d1",
+      "id": 45423,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 837,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 158,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001627
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1968,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 127,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002603
+        }
+      },
+      "case_sha256": "cd530a1eeacde1eeb7f7676ffc1a5f5414a4c36d5112e6063ebd38a95a573eb7",
+      "id": 45427,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 899,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 140,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001599
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2033,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002768
+        }
+      },
+      "case_sha256": "cb199ef60088e6937215a0ac41f1e359c0c19bce09eb77998026379599d227f1",
+      "id": 45430,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 895,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 117,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00014800000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2008,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 109,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002553
+        }
+      },
+      "case_sha256": "1ffe6fb900f1753b620dab5db9fd101247ab463e200cfeb072edef74485c6f34",
+      "id": 45445,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 921,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 178,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001811
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2052,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 130,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002702
+        }
+      },
+      "case_sha256": "e7e8ba15f2f4304a7d32f52a95a71c5f131c8e2e7a9c9119b699732ce0cbc80e",
+      "id": 45451,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1182,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 197,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002167
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2313,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 158,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003103
+        }
+      },
+      "case_sha256": "ce39465e18bfc38d287bff52c833b47f636866d892493f87aefb2b5e89d9df13",
+      "id": 45452,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1110,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 153,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001875
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2244,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 165,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003069
+        }
+      },
+      "case_sha256": "e206ad18de0eb902762559b9509ebf1993ce88b6bed9bdd50b600c29551785d4",
+      "id": 45461,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 829,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 140,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015290000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1950,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.000261
+        }
+      },
+      "case_sha256": "e1c795e40fd2c11dc36742c0430915ede2e80cea7e1c3befa4ceebdf8db11752",
+      "id": 45469,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 883,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 175,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001758
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2012,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 189,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002957
+        }
+      },
+      "case_sha256": "a5329f3325c71bf9701edc4ce113ebad4f23d59d4ec38b90157a5c870cda7fc1",
+      "id": 45472,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 915,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015750000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2067,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 150,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002817
+        }
+      },
+      "case_sha256": "fde665d0e5589c1fbe6bd224162bc3453ca1a3fce33eb387589ae2664a2a5133",
+      "id": 45494,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1097,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 164,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001917
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2216,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 152,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002976
+        }
+      },
+      "case_sha256": "d6fa288ae3ecb3e0ec57ed678a98ca38b3e531bf1e002e5bb79769cbd1ff71b8",
+      "id": 45497,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 953,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 234,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00021230000000000004
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2222,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 252,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003482
+        }
+      },
+      "case_sha256": "dc311247791bc59b430e269a187a7ae2d1d79e568d3cb9d3f1296572b1d252e6",
+      "id": 45504,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 879,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 151,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016340000000000001
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2025,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 143,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.000274
+        }
+      },
+      "case_sha256": "1235765cfef8959f7868a1e2fceea7aa4092146b73b3f849aeb92a406ad18c05",
+      "id": 45508,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 951,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 161,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001756
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2094,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 171,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002949
+        }
+      },
+      "case_sha256": "c2af53eaaae347daebc76c4175931f3e973e65fbf496788c8fc18342ab2a8ca3",
+      "id": 45510,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 868,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 172,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001728
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2005,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.000284
+        }
+      },
+      "case_sha256": "d01cc928a2ea5ff2e50fc3e2a07e594226947c6bd680032d0e4af7330e205b71",
+      "id": 45511,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 990,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 128,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000163
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2132,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 120,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002732
+        }
+      },
+      "case_sha256": "877a6171be0b38788b877abd70cf731633f146185e143e86a613c853afc37316",
+      "id": 45514,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 896,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 145,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001621
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2038,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002723
+        }
+      },
+      "case_sha256": "6ea46598afcd92b121d3a245f56d9509390d31e06d910a240bd4e72010f4226f",
+      "id": 45516,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 870,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 119,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00014650000000000004
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1998,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 134,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002668
+        }
+      },
+      "case_sha256": "b6f15305bd0380bcd63891084d5fb4f801f8bb5138f44690980c22de6d7f03b2",
+      "id": 45519,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 930,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 138,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000162
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2071,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002921
+        }
+      },
+      "case_sha256": "dd5fe078a6843838e661f2c9a14fc2527a36b9faf69183bccc62ee6bd64c2321",
+      "id": 45523,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 968,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 123,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001583
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2110,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028450000000000003
+        }
+      },
+      "case_sha256": "f35a15fb2158cdec41eb23cf30a43386f8b1a0be6e07c26d6a92202c414c3ed8",
+      "id": 45524,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 816,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 151,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015710000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1959,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 145,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002684
+        }
+      },
+      "case_sha256": "8cc3ae6b87652d59bdbe200da089ea6c9d4b815a5626ea923ac4199bf1607df6",
+      "id": 45537,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 914,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001574
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2056,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 124,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002676
+        }
+      },
+      "case_sha256": "3e4c5ee1a900ed8841f9bef1e7e43bbef893be36ed1cdd3fd20d9ec4b530e79c",
+      "id": 45540,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1110,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 190,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00020600000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2241,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 212,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003301
+        }
+      },
+      "case_sha256": "f937bd0203b066eed63b183728e829f26bd56eb240f1ecdbc9164149d8079442",
+      "id": 45541,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 1068,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 166,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001898
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2195,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 198,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003185
+        }
+      },
+      "case_sha256": "89ef4d9318292f2204e01d2f44ce2eaad7e1984c2c93ed072cb26c0c281a88a4",
+      "id": 45546,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 955,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 148,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001695
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2089,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002699
+        }
+      },
+      "case_sha256": "8aa9e7f3ef851f7b3c90e872c516f367f003113f0e2c7d299a9bf397ddea5ce2",
+      "id": 45551,
+      "split": "train"
+    },
+    {
+      "aliases": {},
+      "arms": {
+        "parallel": {
+          "cached": 0,
+          "input": 848,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 159,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016429999999999998
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1957,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 149,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002702
+        }
+      },
+      "case_sha256": "386cd94e5c9e865dd99cf3a839bfbc02d2eeae32545ad8d5726553cdf3541591",
+      "id": 45552,
+      "split": "train"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 530,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 55,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.05e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 821,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00014810000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 821,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 154,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015910000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1940,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 145,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002665
+        },
+        "spec": {
+          "cached": 0,
+          "input": 510,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 100,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000101
+        }
+      },
+      "case_sha256": "d901df376fee3e8bd47675aae7a413c468bc8e7494c8bd263e446d85c4a52948",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45558,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 594,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 55,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.690000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 885,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 159,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016800000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 885,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 161,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016900000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2016,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002881
+        },
+        "spec": {
+          "cached": 0,
+          "input": 574,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 90,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010240000000000001
+        }
+      },
+      "case_sha256": "1f6a4b00273d060875e8889d4d9f71a449d3de9cbbf252a318061cda4d30ff6e",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45566,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 559,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 54,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.290000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 850,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 138,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000154
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 850,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 138,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000154
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1973,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 184,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028930000000000004
+        },
+        "spec": {
+          "cached": 0,
+          "input": 539,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 139,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012340000000000002
+        }
+      },
+      "case_sha256": "d42c6d8e3f644aedfb394497f4b576b358aaca667089341556996cd080eb39bd",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45570,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 621,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 76,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 912,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 153,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001677
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 912,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 153,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001677
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2074,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 145,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027990000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1626,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 239,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00028209999999999997
+        }
+      },
+      "case_sha256": "8efb048dd98bdef8e2f19901982d8344b38b27ff246bb36501fd981c38daae0c",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45572,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 518,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 45,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.430000000000002e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 809,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001419
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 809,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001419
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1938,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002623
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1296,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 210,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002346
+        }
+      },
+      "case_sha256": "e18b067d673e9da674038056dc5af221abbbf21bf0f1747228e90475b0c1e410",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45575,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 508,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 35,
+          "requests": 1,
+          "status": "completed",
+          "usd": 6.83e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 799,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 112,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001359
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 799,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 112,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001359
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1908,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002518
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1266,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 177,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00021510000000000002
+        }
+      },
+      "case_sha256": "588f506dcc3994a237505a011ae3021a739ed659db225c10015db11fa85c81ec",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45581,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 640,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 85,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001065
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 931,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 131,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001586
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 931,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 157,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001716
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2044,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 182,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002954
+        },
+        "spec": {
+          "cached": 0,
+          "input": 620,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 107,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001155
+        }
+      },
+      "case_sha256": "7767e34bb99f8aa633c95df3275f87016d214349c8365774d31963333b4f6632",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45586,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 990,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 95,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001465
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1281,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002146
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1281,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 168,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002121
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2427,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 164,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00032470000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 970,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 122,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000158
+        }
+      },
+      "case_sha256": "8230a0494725492212bea3857807f7f59b00c79b027525c35a3f3c47c8fb66cc",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45591,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 801,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 105,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00013260000000000002
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1092,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 163,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001907
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1092,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001957
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2221,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 175,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003096
+        },
+        "spec": {
+          "cached": 0,
+          "input": 781,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 103,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012960000000000003
+        }
+      },
+      "case_sha256": "c0ccb2f12833b9b59d76ec7ea81dfba11e5467153f261409f25f636b373acd36",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45595,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 649,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 95,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011240000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 940,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 181,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00018449999999999999
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 940,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 130,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015900000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2078,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00026880000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 629,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 117,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012140000000000001
+        }
+      },
+      "case_sha256": "f589c18314788edfdc044522f2db6d0fb7f20d61dac5226f8bc53bf2987d8a82",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45597,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 647,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 98,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001137
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 938,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 176,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00018180000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 938,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 182,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00018480000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2085,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 165,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.000291
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1667,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 224,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002787
+        }
+      },
+      "case_sha256": "226c6c36a1a1d11dda1e81090c2f1da35a5c8447b9302d4e7689746848bc967b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45603,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 611,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 91,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010659999999999999
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 143,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016170000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017470000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2023,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002798
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1591,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 240,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002791
+        }
+      },
+      "case_sha256": "6fe0f3ba4f2bfac9ba23ee45584d76f11a37e7ccdaee9824d6f246c60420fb84",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45607,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 663,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 99,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001158
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 954,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 179,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001849
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 954,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 154,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017240000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2108,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 171,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002963
+        },
+        "spec": {
+          "cached": 0,
+          "input": 643,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 109,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001188
+        }
+      },
+      "case_sha256": "6d6a3f1a26b688b70ddc7b9606934ecf6054c30dad651af76f5206bf63de92aa",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45611,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 719,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 96,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001199
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1010,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 177,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001895
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1010,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000167
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2127,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 177,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003012
+        },
+        "spec": {
+          "cached": 0,
+          "input": 699,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 143,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001414
+        }
+      },
+      "case_sha256": "c9ca45f2947115f304677b1bc4bbab78083d16dc6d7ab3f1a9d4e808bc487328",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45613,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 532,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 44,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.52e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 823,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 182,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017329999999999998
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 823,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 121,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001428
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1940,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 113,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00025049999999999996
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1346,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 227,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002481
+        }
+      },
+      "case_sha256": "33cacb6eee54c0cd9a32b3b46ea290e02f585a83d4e13c97fa38f4b08a8e0d74",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45614,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 517,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 44,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.37e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 808,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015030000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 808,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 121,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00014130000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1935,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 113,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00025
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1277,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 184,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002197
+        }
+      },
+      "case_sha256": "2a0d98c05a79a8d6db69ea6cc7040397f3f1ff87b553e22b3ed43d6113b364d7",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45620,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 613,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 88,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010530000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 904,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 188,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001844
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 904,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 168,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001744
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2031,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 128,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00026710000000000004
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1584,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 231,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002739
+        }
+      },
+      "case_sha256": "5b240908871b3f62abab47d819dee157b88c42279dfeaae0e373fe7e9ef143f6",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45627,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 818,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 93,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001283
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1109,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 178,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001999
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1109,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 165,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001934
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2224,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 165,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00030490000000000004
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2214,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 254,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003484
+        }
+      },
+      "case_sha256": "b595b266aa8cd03d52c12b5ae751854a5d1024b9c512b646bac100f7c02c9b8c",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45639,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 798,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 100,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001298
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1089,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00019240000000000001
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1089,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001939
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2214,
+          "met": false,
+          "model_tool_calls": 3,
+          "output": 225,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00033390000000000004
+        },
+        "spec": {
+          "cached": 0,
+          "input": 778,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 111,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00013330000000000001
+        }
+      },
+      "case_sha256": "4a5f0470d43eab374d0879f073f5eb960de29ad022567db5a9059ce9ce43ac5f",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45645,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 599,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 98,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001089
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 890,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 890,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 158,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016800000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2025,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002875
+        },
+        "spec": {
+          "cached": 0,
+          "input": 579,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 125,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001204
+        }
+      },
+      "case_sha256": "105cbe825705b62bf053e5365869ebf6aebd49f3ccc59e97e49773b45c6dad88",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45650,
+      "split": "dev"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 531,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 56,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.109999999999999e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 822,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 163,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016370000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 822,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 161,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001627
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1945,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.000257
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1334,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 227,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002469
+        }
+      },
+      "case_sha256": "598cb2528caca427de43a090403bbb731acd5c38ca98367cb99d8a53fba24318",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45651,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 629,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 55,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.04e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 920,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015800000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 920,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015800000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2044,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 117,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002629
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1629,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 216,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002709
+        }
+      },
+      "case_sha256": "5ce552d508040660bef7523c32b2f3736ad911e83cd51e9d9c20a4695d8a3b6d",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45664,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 680,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 85,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001105
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 971,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 162,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017810000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 971,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 162,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017810000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2111,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027360000000000004
+        },
+        "spec": {
+          "cached": 0,
+          "input": 660,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 106,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000119
+        }
+      },
+      "case_sha256": "224ec7239bcca3bcca4493fd07ac8d51a997aed596d850b6451b3b9adb2476e9",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45665,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 614,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 84,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001034
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 905,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 150,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001655
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 905,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 151,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016600000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2044,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 175,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002919
+        },
+        "spec": {
+          "cached": 0,
+          "input": 594,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 128,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012340000000000002
+        }
+      },
+      "case_sha256": "750f8f64ee680ccaf5b1b08462afe3899fef978fac09c03f5d73627b7b0397a8",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45668,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 585,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 70,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.35e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 876,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001611
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 876,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001611
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2016,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027110000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 565,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 97,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000105
+        }
+      },
+      "case_sha256": "8f1c7eff652d5ab3064c21832276167d7c74772ad6facc202716bafe47b26be5",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45669,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 617,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 77,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001002
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 908,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 115,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001483
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 908,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001753
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2019,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 146,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002749
+        },
+        "spec": {
+          "cached": 0,
+          "input": 597,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 83,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010120000000000001
+        }
+      },
+      "case_sha256": "20e4fea6d287da6f32972c45f35d9389511d345c4d6d5c5923105a7c12e256fe",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45683,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 673,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 52,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.329999999999999e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 964,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 129,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001609
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 964,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 129,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001609
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2104,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 121,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002709
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1751,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 180,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002651
+        }
+      },
+      "case_sha256": "276fd3de84ebe6d7db98da8a48a18e1dc300ebb462d5390c42e16e155332c461",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45688,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 737,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 86,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001167
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1028,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001878
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1028,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 156,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001808
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2153,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002848
+        },
+        "spec": {
+          "cached": 0,
+          "input": 717,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 104,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001237
+        }
+      },
+      "case_sha256": "e0270d4c03b437e33a59e746c456d89c0b87a1b58149cf88c7fcedad46155971",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45694,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 901,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 45,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011260000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1192,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001802
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1192,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 153,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001957
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2324,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 114,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002894
+        },
+        "spec": {
+          "cached": 0,
+          "input": 881,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 148,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001621
+        }
+      },
+      "case_sha256": "74ee08a44fbd8649cb9affc4e7af301fb234746d20829bb8bc324b4b0ed2c50b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45695,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 526,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 51,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.81e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 817,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 148,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001557
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 817,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 148,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001557
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1946,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002681
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1318,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 216,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00023979999999999997
+        }
+      },
+      "case_sha256": "8676eb079c3487e4058479ef9803848997f19002ad40051b2565bb028f63604f",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45697,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 585,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 70,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.35e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 876,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001611
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 876,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001611
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2016,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027110000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1510,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 225,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002635
+        }
+      },
+      "case_sha256": "1de9d7aa588358ab6b24daa46318a08e2a9010206dc068054d1dfd1e4c80536d",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45703,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 623,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 105,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011480000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 914,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 140,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016140000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 914,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001689
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2029,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002764
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1612,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 217,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002697
+        }
+      },
+      "case_sha256": "e203967d47d0714740c6b09d896e2126e81f31c983435a926a70ee43a0c37287",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45707,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 700,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 114,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000127
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 991,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 151,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017460000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 991,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 151,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017460000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2124,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002974
+        },
+        "spec": {
+          "cached": 0,
+          "input": 680,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 130,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000133
+        }
+      },
+      "case_sha256": "d6c62533832b3b4b99dff277dc7760598a6aea12c7fc36bdcfeb0100f0a1e94c",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45708,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 603,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 66,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.330000000000002e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 894,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 177,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017790000000000001
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 894,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 165,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001719
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2023,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002858
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1534,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 219,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00026290000000000005
+        }
+      },
+      "case_sha256": "9d5d3c9e7365fb2fda5724256f74eab4158ff5062a67ca5597e065c8bb85351b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45709,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 612,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 73,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.77e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 903,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 166,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017329999999999998
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 903,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 159,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001698
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2022,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 160,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028220000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 592,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 105,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001117
+        }
+      },
+      "case_sha256": "1a98962de2d7ee6a8067a8bd26433a133b32b2e66fe583d1dbc56174ae727b88",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45714,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 582,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 67,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.17e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 873,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 144,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001593
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 873,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 121,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00014780000000000001
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2007,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 136,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002687
+        },
+        "spec": {
+          "cached": 0,
+          "input": 562,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 104,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001082
+        }
+      },
+      "case_sha256": "b3d68aa49aa8a17e7911c298fb2f7ca2914a2f63ce44a1eca5844d0fa21588d2",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45722,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 580,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 65,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.05e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 871,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001581
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 871,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 163,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016860000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2001,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 134,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002671
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1470,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 224,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000259
+        }
+      },
+      "case_sha256": "7a0f653f5639e984d6ac82f2c762f6d77337c89e662b97200de740dfa375ab69",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45728,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 751,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 118,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00013410000000000003
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1042,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 166,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001872
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1042,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00018170000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2171,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 151,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002926
+        },
+        "spec": {
+          "cached": 0,
+          "input": 731,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 132,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00013910000000000002
+        }
+      },
+      "case_sha256": "fee6f29b5f203ad7dc2c2d2af9ef36ebfb9ef7a7b8a34a2e89e99ace68d470a5",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45729,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 583,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 80,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.830000000000002e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 874,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015340000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 874,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 132,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015340000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1991,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 149,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002736
+        },
+        "spec": {
+          "cached": 0,
+          "input": 563,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 110,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011130000000000001
+        }
+      },
+      "case_sha256": "ef36c32f719784a5c5411cbc2b034e12ff92dae5aa14204d0bc0fe3ca0825642",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45730,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 685,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 90,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001135
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 976,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001826
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 976,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 161,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017810000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2107,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 163,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002922
+        },
+        "spec": {
+          "cached": 0,
+          "input": 665,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 147,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00014
+        }
+      },
+      "case_sha256": "be5d468f35523ab253bd6bffaf7e8c92fb382dfd705d3eadda18de5644c85192",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45731,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 559,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 70,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.09e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 850,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017150000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 850,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001585
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1985,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 172,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028450000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 539,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 148,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012790000000000002
+        }
+      },
+      "case_sha256": "8249a0d8f5ed215df032641f6d351ea9498b553cda5efe900ab82cd7239a9e6b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45734,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 690,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 83,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001105
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 981,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001831
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 981,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001826
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2110,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002955
+        },
+        "spec": {
+          "cached": 0,
+          "input": 670,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 113,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001235
+        }
+      },
+      "case_sha256": "a252a32a97aacae50d4cf5edf1db71539249311c3cfe3fa5900d1f4a2ae2d54b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45737,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 780,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 98,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000127
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1071,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001921
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1071,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 178,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00019610000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2202,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003037
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2058,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 200,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003058
+        }
+      },
+      "case_sha256": "86181396105899dcf27bfe6493c3871c03865f2d0891e8179f9d7192c076c07b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45738,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 523,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 66,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.530000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 814,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 127,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001449
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 814,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015490000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1953,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002638
+        },
+        "spec": {
+          "cached": 0,
+          "input": 503,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 111,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010580000000000001
+        }
+      },
+      "case_sha256": "32e4e9ff644de41c61c9da95d5f285d2822e895ca2e23b7ae560937fa80c7fac",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45740,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 990,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 161,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001795
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1281,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 208,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002321
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1281,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 238,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002471
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2466,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 207,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00035010000000000005
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2694,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 243,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003909
+        }
+      },
+      "case_sha256": "29b2442240073e76cda3fd0fdd106a00a947413ed59b52b6de428f5d704cf585",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45742,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 559,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 92,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010190000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 850,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 171,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017050000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 850,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 175,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017250000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1989,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 162,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027990000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 539,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 111,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001094
+        }
+      },
+      "case_sha256": "576a89bf0f78913b1fe4210e266e9a72e483be491a72daa4ff87fad8323b0953",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45743,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 784,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 87,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012190000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1075,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 168,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00019150000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1075,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 177,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00019600000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2198,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 153,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002963
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2084,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 219,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00031790000000000003
+        }
+      },
+      "case_sha256": "6f0bc462af47204514df016fa46ccc82f53ab3372f7134370978cfe4fa29019f",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45745,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 545,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 70,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.95e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 836,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 164,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016560000000000001
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 836,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 176,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001716
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1969,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 160,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002769
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1407,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 276,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002787
+        }
+      },
+      "case_sha256": "acc4a1a1332397f97d7acfa358d1bf1576bec5c01de21d862ce3836c8ae20d84",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45748,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 599,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 54,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.690000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 890,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 131,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015450000000000001
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 890,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 123,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015050000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2020,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 123,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002635
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1547,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 220,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002647
+        }
+      },
+      "case_sha256": "2979e3e734d0d996ce8356e4196fb63063aafa13d75e0381d77eea47043d832c",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45749,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 847,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 116,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001427
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1138,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00019130000000000001
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1138,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001823
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2253,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 166,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0003083
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2266,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 219,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003361
+        }
+      },
+      "case_sha256": "12f2413e195b8fb3a8f7a983ca7f94acbd5b25db79617e478acaf759298b094d",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45751,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 585,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 68,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.25e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 876,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 145,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016010000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 876,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015010000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1993,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002678
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1470,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 238,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000266
+        }
+      },
+      "case_sha256": "87d218c8d4b0176db6191155210e580cbdef00dbe8524df61a4cfa8034a7d950",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45754,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 650,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 114,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000122
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 941,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 148,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016810000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 941,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 148,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016810000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2104,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 172,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002964
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1694,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 260,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002994
+        }
+      },
+      "case_sha256": "f7f21a521eb356e12b12ba9305cfb9d49d898d99ae88d341eddb5a7842b95a66",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45769,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 506,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 53,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.709999999999999e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 797,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 110,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00013470000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 797,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 110,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00013470000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002527
+        },
+        "spec": {
+          "cached": 0,
+          "input": 486,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 72,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.46e-05
+        }
+      },
+      "case_sha256": "48fce30decd9d0e5076e7baacb407d2543514256afb9c5a123067f7472a3b8f4",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45772,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 610,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 99,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001105
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 901,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 242,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002111
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 901,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 200,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001901
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2034,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 144,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002754
+        },
+        "spec": {
+          "cached": 0,
+          "input": 590,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 131,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001245
+        }
+      },
+      "case_sha256": "dbf7db574520ac7bc2ab3b8f92128831b55c40bb904524076bee4b893720f9d3",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45773,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 1186,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 97,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00016710000000000002
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1477,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 177,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002362
+        },
+        "parallel_repeat": {
+          "cached": 1187,
+          "input": 1477,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00012737000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2598,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 192,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00035580000000000003
+        },
+        "spec": {
+          "cached": 1163,
+          "input": 3339,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 278,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00036823
+        }
+      },
+      "case_sha256": "e01eeaf4123978ffd358521e5d416d286ba941975b294702b25af79dbf15cfde",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45776,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 548,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 97,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010330000000000002
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 839,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 150,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001589
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 839,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 163,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001654
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1968,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 161,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027729999999999996
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1394,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 230,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002544
+        }
+      },
+      "case_sha256": "6487809f90339512377b280796ac02a6d0e8b7ff1adf9e64e90405d0599de122",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45778,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 520,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 47,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.55e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 811,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 124,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001431
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 811,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 124,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001431
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1944,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 143,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002659
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1298,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 208,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00023380000000000002
+        }
+      },
+      "case_sha256": "5a9995f2e79a4fd9f03e7ddffca89798fb1873fdf6ad2ba6f07851402143fc59",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45780,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 514,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 40,
+          "requests": 1,
+          "status": "completed",
+          "usd": 7.14e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 805,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 147,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.000154
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 805,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 117,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00013900000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1904,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002599
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1269,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 188,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002209
+        }
+      },
+      "case_sha256": "8a35ec9b7c42147bf76697ec8bcc15d2d5bd8c844ab6151ce677a9d8cfd6eb0e",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45781,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 693,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 77,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010779999999999999
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 984,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 152,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001744
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 984,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001759
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2128,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 141,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002833
+        },
+        "spec": {
+          "cached": 0,
+          "input": 673,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 138,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001363
+        }
+      },
+      "case_sha256": "8376774419043637d35cd9349e7ff4df6c9e9bce6c86eecb5cac57a78c1701bb",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45782,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 505,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 32,
+          "requests": 1,
+          "status": "completed",
+          "usd": 6.65e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 796,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 109,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001341
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 796,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 109,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001341
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1899,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 101,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00024040000000000004
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1237,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00020820000000000002
+        }
+      },
+      "case_sha256": "2c57968d4153ae849283b1b3828b21c983ad9ca63f42a967338e0bcadcab02b5",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45789,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 611,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 98,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011009999999999999
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016120000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016120000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2042,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 163,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002857
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1547,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 195,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002522
+        }
+      },
+      "case_sha256": "40404e4ab4cb4a4511f7e57214b2e7c2eca1b2f0640c7f66c6f2d79596d9a6a3",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45792,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 513,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 58,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.030000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 804,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 118,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00013940000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 804,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 118,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00013940000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1923,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 130,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002573
+        },
+        "spec": {
+          "cached": 0,
+          "input": 493,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 71,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.480000000000001e-05
+        }
+      },
+      "case_sha256": "4e74917307b649cb5e8e40c11dfac2f1e689fdfc2f1858aa8933b646408cc2bf",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45793,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 584,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 69,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.290000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 875,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 146,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016050000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 875,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 123,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00014900000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2013,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 138,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002703
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1494,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 211,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002549
+        }
+      },
+      "case_sha256": "03ece4d439513a4106f84c58439e5c297ca7a0daf4528cbd04f6acb669f98b2b",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45804,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 588,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 73,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.530000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 879,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 180,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017790000000000001
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 879,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 150,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001629
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2025,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002735
+        },
+        "spec": {
+          "cached": 0,
+          "input": 568,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 131,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00012230000000000002
+        }
+      },
+      "case_sha256": "cf85f35784b954a1a876cff3d85e66ca8887b18835d664f64a49fb0fc17231d3",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45807,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 509,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 36,
+          "requests": 1,
+          "status": "completed",
+          "usd": 6.890000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 800,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 113,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001365
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 800,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 113,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001365
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1911,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 127,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002546
+        },
+        "spec": {
+          "cached": 0,
+          "input": 489,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 74,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.59e-05
+        }
+      },
+      "case_sha256": "ca554c3ac21c8cfee8bb249b47d2ecfd7f22111336b0669e0a213b6e6fa80c4a",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45809,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 576,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 67,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.109999999999999e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 867,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 116,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001447
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 867,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 116,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001447
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1991,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 108,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002531
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1505,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 236,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002685
+        }
+      },
+      "case_sha256": "0087602e2455a2a2762fbda8b2885c3ce0c4dd367ce7a0b73e54557520fe4fcc",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45811,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 789,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 57,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010740000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1080,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 134,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017500000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1080,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 134,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017500000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2224,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 126,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002854
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2098,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 207,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003133
+        }
+      },
+      "case_sha256": "172289a3ec80b835afeef59467b83e6112df34bc23f2f8d75ab9ed23de091a21",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45813,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 596,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 85,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010209999999999999
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 887,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001662
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 887,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 123,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015020000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2023,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 140,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002723
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1511,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 194,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002481
+        }
+      },
+      "case_sha256": "89f903e816077b458159354d4d2e7d7f19bf3444d3c356c0b64496f11c5f6898",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45818,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 669,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 89,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011140000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 960,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 169,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001805
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 960,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 179,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001855
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2112,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 122,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002722
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1786,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 274,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003156
+        }
+      },
+      "case_sha256": "ba2a517d50116b1305f33af579e9cd049230db1f2ac0875cc9812e52787b8037",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45824,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 567,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 102,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001077
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 858,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 166,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016879999999999998
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 858,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 159,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001653
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2001,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 170,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028510000000000005
+        },
+        "spec": {
+          "cached": 0,
+          "input": 547,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 90,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.97e-05
+        }
+      },
+      "case_sha256": "f60795963815beb4274730bf1e745182cd90beed78240f32dcf20e3152fa0f96",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45830,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 611,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 65,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.36e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016120000000000002
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 902,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 166,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001732
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2034,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 134,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002704
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1578,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 234,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00027479999999999996
+        }
+      },
+      "case_sha256": "c06eda2ecd0da178b02ca49551d4910994c84d71de54d94965e32fad709102fc",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45833,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 754,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 88,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001194
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1045,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001755
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1045,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 142,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001755
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2181,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 134,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002851
+        },
+        "spec": {
+          "cached": 0,
+          "input": 2007,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 226,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0003137
+        }
+      },
+      "case_sha256": "44271df09ccc23a61dfcdbb98b6c26abdec3d57d67fe2e29ae67bab40cff9aeb",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45835,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 589,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 58,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.790000000000001e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 880,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 135,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001555
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 880,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 135,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001555
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2003,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 155,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00027780000000000003
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1489,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 202,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002499
+        }
+      },
+      "case_sha256": "daba694864193e55cb04413e486a70745d5ce789ac0b62aaec4ba5f8918f6639",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45856,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 809,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 52,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010690000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 1100,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 204,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00021200000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 1100,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 190,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00020500000000000002
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2246,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 121,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002851
+        },
+        "spec": {
+          "cached": 0,
+          "input": 789,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 140,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00014890000000000001
+        }
+      },
+      "case_sha256": "7c9447228ad9a5227cba4644e9bee6959f94bbdc211808ccff01c703cd0df866",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45860,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 658,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 94,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00011279999999999999
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 949,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001644
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 949,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 139,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001644
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2074,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 160,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002874
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1696,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 233,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00028610000000000007
+        }
+      },
+      "case_sha256": "08405e08f51e1126b0e65611c71801f0c653c6f1c10ae65338e66316b2ecec62",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45863,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 535,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 60,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.35e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 826,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00016610000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 826,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 137,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015110000000000001
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 1941,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 157,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002726
+        },
+        "spec": {
+          "cached": 0,
+          "input": 515,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 105,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000104
+        }
+      },
+      "case_sha256": "4674ea9f42b64ce2955933816f579c64d45cb8965791b40dce6d2d3912e46e09",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45866,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 640,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 95,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001115
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 931,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001766
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 931,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015560000000000001
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2050,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 158,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.00028399999999999996
+        },
+        "spec": {
+          "cached": 0,
+          "input": 620,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 102,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.000113
+        }
+      },
+      "case_sha256": "89aa64f42b92eaea246ab576565a23b7adcf8b1c3a13bb55520f804a41bcf010",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45867,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 632,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 73,
+          "requests": 1,
+          "status": "completed",
+          "usd": 9.97e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 923,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 175,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001798
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 923,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 125,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001548
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2048,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 117,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002633
+        },
+        "spec": {
+          "cached": 0,
+          "input": 612,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 183,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.0001527
+        }
+      },
+      "case_sha256": "50931ac0c309503487b4310511a3aae1dd56e5f0452116f9324bb79290d2a1c6",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45868,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 642,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 83,
+          "requests": 1,
+          "status": "completed",
+          "usd": 0.00010570000000000001
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 933,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017980000000000003
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 933,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 173,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00017980000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2058,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 167,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002893
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1649,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 210,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002699
+        }
+      },
+      "case_sha256": "8433ddee8222740f0fa5664e750465866790474d7b80ee20150cdb191aa177ad",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45883,
+      "split": "calibration_diagnostic"
+    },
+    {
+      "aliases": {
+        "forced": "spec",
+        "matched": "spec",
+        "native_forced": "native_spec",
+        "native_matched": "native_spec"
+      },
+      "arms": {
+        "native_spec": {
+          "cached": 0,
+          "input": 653,
+          "met": true,
+          "model_tool_calls": 0,
+          "output": 40,
+          "requests": 1,
+          "status": "completed",
+          "usd": 8.53e-05
+        },
+        "parallel": {
+          "cached": 0,
+          "input": 944,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 144,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0001664
+        },
+        "parallel_repeat": {
+          "cached": 0,
+          "input": 944,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 117,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.00015290000000000003
+        },
+        "sequential": {
+          "cached": 0,
+          "input": 2068,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 109,
+          "requests": 4,
+          "status": "completed",
+          "usd": 0.0002613
+        },
+        "spec": {
+          "cached": 0,
+          "input": 1689,
+          "met": true,
+          "model_tool_calls": 3,
+          "output": 204,
+          "requests": 2,
+          "status": "completed",
+          "usd": 0.0002709
+        }
+      },
+      "case_sha256": "5175c3ec4041ceb30f6934ebd738ae295c20057fca3a5333d507e13a847cb75a",
+      "committed": {
+        "forced": true,
+        "matched": true,
+        "spec": true
+      },
+      "id": 45886,
+      "split": "calibration_diagnostic"
+    }
+  ],
+  "writers": {
+    "matched": {
+      "model": "gpt-5.6-sol",
+      "program": {
+        "steps": [
+          {
+            "args": {
+              "record_number": {
+                "entry": "record_number"
+              }
+            },
+            "tool": "pr_get_record"
+          },
+          {
+            "args": {
+              "record_number": {
+                "entry": "record_number"
+              }
+            },
+            "tool": "pr_get_merge_status"
+          },
+          {
+            "args": {
+              "limit": 3,
+              "record_number": {
+                "entry": "record_number"
+              }
+            },
+            "tool": "pr_get_discussion"
+          }
+        ]
+      },
+      "prompt_sha256": "d6ec0d8f827249c2865b14d2efb9896ae2f52ea66b15665b57dd5fe7bbb7eb3f",
+      "usage": {
+        "cached": 0,
+        "estimated_usd": 0.07584,
+        "input": 14214,
+        "output": 159
+      },
+      "valid": true
+    },
+    "spec": {
+      "model": "gpt-5.6-sol",
+      "program": {
+        "steps": [
+          {
+            "args": {
+              "record_number": {
+                "entry": "record_number"
+              }
+            },
+            "tool": "pr_get_record"
+          },
+          {
+            "args": {
+              "record_number": {
+                "entry": "record_number"
+              }
+            },
+            "tool": "pr_get_merge_status"
+          },
+          {
+            "args": {
+              "limit": 3,
+              "record_number": {
+                "entry": "record_number"
+              }
+            },
+            "tool": "pr_get_discussion"
+          }
+        ]
+      },
+      "prompt_sha256": "c2e1296c2404b1430efd47a4f945563d9cac781e54f3cdab9b90d3e43300cba2",
+      "usage": {
+        "cached": 0,
+        "estimated_usd": 0.00802,
+        "input": 554,
+        "output": 175
+      },
+      "valid": true
+    }
+  }
+}

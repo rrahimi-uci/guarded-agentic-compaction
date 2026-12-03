@@ -58,8 +58,10 @@ def replay(path, out):
             for key in reserved:
                 episode = pools["reserved"][key][1]
                 recorded = Recording()
-                for call, value in zip(episode.tool_calls(), [e for e in episode.events if e.kind == EventKind.TOOL_RESULT]):
-                    recorded.add(call.tool, call.input, value.output)
+                results_by_call = {e.call_id: e for e in episode.events if e.kind == EventKind.TOOL_RESULT}
+                for call in episode.tool_calls():
+                    if call.call_id in results_by_call:
+                        recorded.add(call.tool, call.input, results_by_call[call.call_id].output)
                 attempt = run_program(p, episode.entry_state, ToolFacade(catalog, recording=recorded))
                 counts["observable_complete" if attempt.ok else "incomplete_or_unobserved"] += 1
             report["reserved_replay"].append(dict(counts))

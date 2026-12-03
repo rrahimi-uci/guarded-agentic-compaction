@@ -25,7 +25,6 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = ROOT / "paper/iclr/build/gac-iclr2027-supplementary.zip"
 
 # Tracked paths to include (prefixes) and to exclude (prefixes or suffixes).
 INCLUDE_PREFIXES = (
@@ -175,6 +174,8 @@ def tracked_files(root: Path = ROOT, venue: str = "iclr") -> list[str]:
     out = subprocess.run(["git", "ls-files"], cwd=root, check=True, capture_output=True, text=True).stdout
     files = []
     for line in out.splitlines():
+        if venue == "icml" and line == "paper/results/substitution_development/README.md":
+            continue  # Internal publication planning; numerical evidence and analysis drivers remain included.
         if venue == "icml" and line.startswith("paper/icml/"):
             if line.startswith(("paper/icml/template/", "paper/icml/build/")) or Path(line).name in {"REVIEW.md", "README.md"}:
                 continue
