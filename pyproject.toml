@@ -66,7 +66,7 @@ guarded_agentic_compaction = ["py.typed"]
 [tool.pytest.ini_options]
 # Publication-facing oracle regression tests live beside the study driver so that the
 # default suite fails if the paper's stated quality boundary drifts from the implementation.
-testpaths = ["tests", "paper/scripts"]
+testpaths = ["tests", "paper/scripts", "experiments/openrca_pilot"]
 addopts = "-q"
 markers = [
     "slow: longer-running end-to-end suites",

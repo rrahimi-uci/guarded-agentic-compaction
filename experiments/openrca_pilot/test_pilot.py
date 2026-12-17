@@ -1,9 +1,10 @@
 import json
 import sqlite3
 
-import pyarrow as pa
-import pyarrow.parquet as pq
 import pytest
+
+pa = pytest.importorskip("pyarrow")
+import pyarrow.parquet as pq
 
 from acquire import HERE, TABLES
 from analyze import answer, grade

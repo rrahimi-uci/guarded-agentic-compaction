@@ -7,3 +7,18 @@ The agent can batch tools, query all ten telemetry tables or use conventional lo
 Use the shipped prefix compiler on the 21 discovery and nine development groups, with no calibration or deployment. Require a two-call opening spanning two model decisions and support in five discovery groups. Examine actual argument grounding and refusals. A larger study requires competent baseline diagnoses and evidence of a reusable opening with attainable independent calibration support. No numerical competence threshold was specified. This pilot estimates feasibility, not superiority.
 
 Operational amendment before any diagnosis: the OpenAI project returned HTTP 429 (project spend limit). Run the same cohort, prompt and tools on local Ollama Qwen2.5 14B at temperature zero, seed 142 and 16,384-token context, one case at a time. No paid requests are needed. The local model may differ from a frontier agent in diagnosis and batching.
+
+### Reproduce
+
+Use Python 3.12 with the project installed, PyArrow 26.0.1 and Requests 2.34.2. Fetch inputs from the [pinned dataset](https://huggingface.co/datasets/anon-ops/ops-lite/tree/581eba39d0bfd2d397eded6cd7cbe3303255521a). Use an empty data directory for a new run. The adapter sends only telemetry-derived results to localhost. Existing completed case files in the selected directory are reused when resuming an interrupted run.
+
+```sh
+python -m pip install -e . pyarrow==26.0.1 requests==2.34.2
+python experiments/openrca_pilot/acquire.py /tmp/openrca-dev
+ollama pull qwen2.5:14b
+python experiments/openrca_pilot/run.py /tmp/openrca-dev
+python experiments/openrca_pilot/analyze.py /tmp/openrca-dev
+python -m pytest experiments/openrca_pilot/test_pilot.py
+```
+
+The compiler can replay the fixed span and log summaries and schema lookups. It treats the arbitrary SQL interface as a barrier because SQLite permits nondeterministic expressions. Tool errors and cases with incorrect answers remain in the trace inventory. Repeated calls in a single model response count as one decision round. Reported reductions from mining are potential reductions before calibration and execution.
