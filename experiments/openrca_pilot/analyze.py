@@ -1,0 +1,119 @@
+"""Grade retained final answers and mine the observed model/tool boundaries."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import sys
+
+from guarded_agentic_compaction.capture.manifests import build_manifest
+from guarded_agentic_compaction.evaluation.splits import Splits
+from guarded_agentic_compaction.grc.compile import GrcConfig, compile_grc
+from guarded_agentic_compaction.schema.effects import EffectCatalog
+from guarded_agentic_compaction.schema.traces import Episode, EventKind, EventNode, OutcomeLabels, TraceEnvelope
+
+from acquire import HERE, REV
+from run import MODEL, PROMPT, TOOLS
+
+
+def answer(text):
+    text = (text or "").strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = text.partition("\n")[2][:-3].strip()
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def grade(pred, label):
+    faults = label["faults"]
+    required = [set([f["service"], *f.get("also_accept", [])]) for f in faults if f["role"] == "required"]
+    allowed = {s for f in faults if f["role"] in ("required", "optional")
+               for s in [f["service"], *f.get("also_accept", [])]}
+    roots = pred.get("roots")
+    valid = isinstance(roots, list) and all(isinstance(x, str) for x in roots)
+    correct = valid and set(roots) <= allowed and all(set(roots) & choices for choices in required)
+    edges = pred.get("edges")
+    valid_edges = isinstance(edges, list) and all(isinstance(e, list) and len(e) == 2
+                        and all(isinstance(s, str) for s in e) for e in edges)
+    gold = set(map(tuple, label["service_edges"]))
+    edge_f1 = None
+    if label["process_applicable"]:
+        observed = set(map(tuple, edges)) if valid_edges else set()
+        edge_f1 = 2 * len(observed & gold) / (len(observed) + len(gold))
+    return {"valid_roots": valid, "exact_roots": bool(correct), "edge_f1": edge_f1}
+
+
+def compile_openings(runs, cohort, scores):
+    specs = {t["function"]["name"]: {"effect": "READ_LOCAL", "key": t["function"]["parameters"]["required"],
+             "capabilities": ["speculatable", "replayable", "cacheable"], "resource": "incident"}
+             for t in TOOLS}
+    # Arbitrary SELECTs can reference SQLite random/time; read-only alone is insufficient for replay.
+    specs["query"]["capabilities"] = []
+    catalog = EffectCatalog.from_dict({"version": 1, "name": "openrca", "tools": specs})
+    manifest = build_manifest(commit=hashlib.sha256((HERE / "run.py").read_bytes()).hexdigest(),
+        model=MODEL, prompt=PROMPT, tools=TOOLS, policy="development", guardrails="isolated-readonly-sqlite",
+        catalog=catalog, entry_contract_version="incident-v1")
+    episodes = []
+    for row in cohort:
+        name = row["name"]
+        events = []
+
+        def add(kind, **fields):
+            events.append(EventNode(node_id=f"n{len(events)}", kind=kind, index=len(events), **fields))
+
+        for turn in runs[name]["turns"]:
+            rid = turn["id"]
+            add(EventKind.MODEL_REQ, request_id=rid)
+            add(EventKind.MODEL_RESP, request_id=rid, output={"text": turn["text"]})
+            for i, call in enumerate(turn["calls"]):
+                fields = {"tool": call["name"], "call_id": f"{rid}-{i}"}
+                add(EventKind.TOOL_CALL, input=call["arguments"], **fields)
+                add(EventKind.TOOL_RESULT, output=call["result"],
+                    status="error" if "error" in call["result"] else "ok", **fields)
+        envelope = TraceEnvelope(name, name, name, manifest.manifest_id, principal="pilot",
+                                 tenant_partition="openrca", day="2026-12-17", external_state_version=REV + "/" + name)
+        episodes.append(Episode(envelope, manifest, {}, events, OutcomeLabels(task_success=scores[name]["exact_roots"])))
+    groups = {s: frozenset(r["name"] for r in cohort if r["split"] == s) for s in ("train", "dev")}
+    cfg = GrcConfig(w_min=2, w_max=3, b_min=2, s_min=5, min_days=1, synthesize_composites=False,
+                    freeze_one_candidate_before_calibration=True, mode="replay", owner="openrca-pilot")
+    res = compile_grc(episodes, catalog, Splits(**groups), manifest, cfg, sandbox=None, perturbations=())
+    assert not res.artifacts, "No calibration data provided"
+    return {"candidates": [c.as_dict() for c in res.candidates], "artifacts": len(res.artifacts),
+            "report": res.report(), "rejections": dict(res.rejection_by_stage)}
+
+
+def analyze(root):
+    cohort = json.loads((HERE / "cohort.json").read_text())
+    runs, scores = {}, {}
+    for row in cohort:
+        name = row["name"]
+        run = json.loads((root / "runs" / (name + ".json")).read_text())
+        assert run["name"] == name
+        runs[name] = run
+        turns = run["turns"]
+        calls = [call for t in turns for call in t["calls"]]
+        label = json.loads((root / "grades" / (name + ".json")).read_text())
+        assert label["case"] == name
+        score = grade(answer(turns[-1]["text"]), label)
+        scores[name] = dict(score, system=row["system"], split=row["split"], turns=len(turns),
+                            calls=len(calls), errors=sum("error" in c["result"] for c in calls),
+                            first_batch=[c["name"] for c in turns[0]["calls"]],
+                            batched=any(len(t["calls"]) > 1 for t in turns),
+                            tool_rounds=sum(bool(t["calls"]) for t in turns))
+    groups = {}
+    for system in ["hs", "otel-demo", "ts", "all"]:
+        subset = [s for s in scores.values() if s["system"] == system or system == "all"]
+        edges = [s["edge_f1"] for s in subset if s["edge_f1"] is not None]
+        groups[system] = {"n": len(subset), "exact": sum(s["exact_roots"] for s in subset),
+            "valid_roots": sum(s["valid_roots"] for s in subset), "n_edge": len(edges),
+            "mean_edge_f1": statistics.mean(edges) if edges else None,
+            **{key: sum(s[key] for s in subset) for key in ["turns", "calls", "errors", "batched"]}}
+    return {"by_system": groups, "scores": scores, "gac": compile_openings(runs, cohort, scores),
+            "opening_batches": dict(Counter(" + ".join(s["first_batch"]) for s in scores.values()))}
+
+
+if __name__ == "__main__":
+    print(json.dumps(analyze(Path(sys.argv[1])), indent=2, sort_keys=True))
