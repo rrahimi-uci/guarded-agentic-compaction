@@ -1,5 +1,24 @@
 # OpenRCA 2.0 development pilot
 
+**Decision: stop the four-arm campaign for this agent and tool interface.** All 30 incidents opened with the same successful pair of argument-free span and log summaries in a single model turn. The shipped compiler mined zero two-to-three-call prefixes spanning two decisions across the 21 discovery cases. A handwritten routine could issue the same first batch. Live cost or quality after substituting such a routine was not measured.
+
+| System | Incidents | Exact roots, strict JSON | Exact roots, embedded JSON | Mean directed-edge F1, embedded JSON | Failed tool calls / all calls |
+|---|---:|---:|---:|---:|---:|
+| Hotel Reservation | 10 | 0 | 2 | 0.207 | 39 / 78 |
+| OpenTelemetry Demo | 10 | 0 | 0 | 0.107 | 43 / 80 |
+| TrainTicket | 10 | 0 | 1 | 0.020 | 32 / 62 |
+| **All** | **30** | **0** | **3** | **0.111** | **114 / 220** |
+
+All 30 graded cases had a reference propagation graph. No reply met the strict whole-response format. The sensitivity recovered a root list from 25 replies; the other five earned zero and remained in both denominators. Each case is weighted equally, including failures. There were 176 model turns. All 60 opening tool calls succeeded. Of the 160 subsequent calls, 114 returned errors, including 75 SQL errors. For example, the model requested unavailable columns and sometimes supplied arguments to argument-free summary tools. These failures limit what this baseline reveals about a stronger agent.
+
+The compiler recorded 22 discovery windows with too few boundaries, 99 blocked by the generic SQL tool's capabilities and 50 blocked by tool errors. Those are window counts, not incident counts. An independent tally allowing successful SQL found just three exact two-round opening sequences in discovery, each appearing once and none recurring in the nine development cases. This tally checks literal reuse only. It cannot rule out parameterized programs in a narrower SQL interface. There were 25 distinct system plus required service/fault-kind signatures in the sample, including one shared by the discovery and development splits.
+
+No candidate reached calibration, so this experiment provides no comparative evidence for the admission guard or its effect on diagnoses. The testbed is complex enough to reveal the difference between identifying a service and reconstructing its propagation path. The local model and chosen tool interface did not establish the competent adaptive baseline or recurring multi-turn opening needed for the planned comparison.
+
+[Per-case results and compiler funnel](results/report.json) · [Input and trace checksums](results/provenance.json) · [Retained development runs and grader labels](results/runs-and-labels.tar.gz)
+
+### Design
+
 This development screen tests whether a diagnostic agent naturally repeats a read-only opening across model turns. The frozen cohort contains ten cases from each testbed. Selection sorts case identifiers by a salted SHA-256 within system, without using outcomes. The first seven per system are for discovery and the other three for development replay. Exclude all 30 from future calibration or testing. The balanced sample is not representative of the release mix.
 
 The agent can batch tools, query all ten telemetry tables or use conventional log and span summaries. Each run gets six tool rounds and a final answer. All cases face the same prompt and tool catalogue. Labels, case IDs, manifest, environment and injection metadata are never sent. This is an adapted agent evaluation. Node names are graded as service identifiers. Report exact root-service set (required and alternative identities, permitting optional faults), mean directed-edge F1 over applicable cases, calls, turns, and failures. Fault kinds and prose are descriptive. Count all scheduled incidents. The comparison concerns service diagnosis and graph edges, not full benchmark accuracy.
