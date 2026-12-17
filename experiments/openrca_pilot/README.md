@@ -18,7 +18,7 @@ python experiments/openrca_pilot/acquire.py /tmp/openrca-dev
 ollama pull qwen2.5:14b
 python experiments/openrca_pilot/run.py /tmp/openrca-dev
 python experiments/openrca_pilot/analyze.py /tmp/openrca-dev
-python -m pytest experiments/openrca_pilot/test_pilot.py
+python -m pytest tests/unit/test_openrca_pilot.py
 ```
 
 The compiler can replay the fixed span and log summaries and schema lookups. It treats the arbitrary SQL interface as a barrier because SQLite permits nondeterministic expressions. Tool errors and cases with incorrect answers remain in the trace inventory. Repeated calls in a single model response count as one decision round. Reported reductions from mining are potential reductions before calibration and execution.

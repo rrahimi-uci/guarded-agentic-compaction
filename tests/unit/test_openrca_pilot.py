@@ -1,14 +1,18 @@
 import json
 import sqlite3
+import sys
+from pathlib import Path
 
 import pytest
 
 pa = pytest.importorskip("pyarrow")
 import pyarrow.parquet as pq
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "experiments" / "openrca_pilot"))
 from acquire import HERE, TABLES
 from analyze import answer, grade
 from run import database, read
+sys.path.pop(0)
 
 
 def test_balanced_cohort():
