@@ -95,8 +95,11 @@ def compile_openings(runs, cohort, scores):
             "report": res.report(), "rejections": dict(res.rejection_by_stage)}
 
 
-def whole_round_openings(runs, cohort):
+def whole_round_openings(runs, cohort, include_sql=False):
     """Exact two-round controls; every call in both batches must be represented."""
+    tools = {"schema", "log_summary", "span_summary"}
+    if include_sql:
+        tools.add("query")
     counts = {"train": Counter(), "dev": Counter()}
     for row in cohort:
         turns = runs[row["name"]]["turns"]
@@ -105,7 +108,7 @@ def whole_round_openings(runs, cohort):
         rounds = []
         for turn in turns[:2]:
             calls = turn["calls"]
-            if not calls or any(c["name"] not in {"schema", "log_summary", "span_summary"}
+            if not calls or any(c["name"] not in tools
                                 or "error" in c["result"] for c in calls):
                 break
             rounds.append([(c["name"], c["arguments"]) for c in calls])
@@ -154,6 +157,7 @@ def analyze(root):
             "mean_edge_f1": statistics.mean(edge_scores) if edge_scores else None}
     return {"by_system": groups, "scores": scores, "gac": compile_openings(runs, cohort, scores),
             "complete_two_round_openings": whole_round_openings(runs, cohort),
+            "two_round_literals_including_successful_sql": whole_round_openings(runs, cohort, include_sql=True),
             "opening_batches": dict(Counter(" + ".join(s["first_batch"]) for s in scores.values()))}
 
 

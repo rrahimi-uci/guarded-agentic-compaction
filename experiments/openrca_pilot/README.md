@@ -24,3 +24,16 @@ python -m pytest tests/unit/test_openrca_pilot.py
 The compiler can replay the fixed span and log summaries and schema lookups. It treats the arbitrary SQL interface as a barrier because SQLite permits nondeterministic expressions. Tool errors and cases with incorrect answers remain in the trace inventory. Repeated calls in a single model response count as one decision round. Reported reductions from mining are potential reductions before calibration and execution.
 
 The primary grader accepts a JSON object or a single fenced object as the whole answer. After the first answer contained prose followed by a JSON object, we added a separately reported sensitivity that also accepts a single fenced JSON block embedded in prose. The extraction rule uses no labels, and the original primary outcome remains the compiler input.
+
+For a provider-free audit from the repository root, create an empty directory, unpack the retained runs and grader keys there, and recompute the report. The archive contains observed tool arguments, returned data, request usage and final answers; these include excerpts of the public Apache-2.0 dataset. The ten raw input tables for each case are fetched separately.
+
+```sh
+mkdir -p /tmp/openrca-audit
+tar -xzf experiments/openrca_pilot/results/runs-and-labels.tar.gz -C /tmp/openrca-audit
+python experiments/openrca_pilot/analyze.py /tmp/openrca-audit > /tmp/openrca-audit/report.json
+cmp /tmp/openrca-audit/report.json experiments/openrca_pilot/results/report.json
+```
+
+The local model digest was `7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6` on Ollama 0.21.2. To rebuild the archive and file hashes from a complete run, use `python experiments/openrca_pilot/retain.py /tmp/openrca-dev /tmp/openrca-retained`.
+
+The two-round literal inventory separately counts exact successful tool arguments when arbitrary SQL is included. This diagnostic can reveal recurring SQL that the tool-level effect catalogue conservatively excludes. Identical SQL alone does not prove determinism. The initial user message is identical across incidents and contains no case-specific alert. Initial action recurrence is therefore easy for a handwritten bundle to reproduce. The first opportunity to test adaptive decisions comes after telemetry returns.
