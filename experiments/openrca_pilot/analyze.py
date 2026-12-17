@@ -121,6 +121,7 @@ def whole_round_openings(runs, cohort, include_sql=False):
 def analyze(root):
     cohort = json.loads((HERE / "cohort.json").read_text())
     runs, scores = {}, {}
+    signatures = {"train": set(), "dev": set()}
     for row in cohort:
         name = row["name"]
         run = json.loads((root / "runs" / (name + ".json")).read_text())
@@ -130,6 +131,9 @@ def analyze(root):
         calls = [call for t in turns for call in t["calls"]]
         label = json.loads((root / "grades" / (name + ".json")).read_text())
         assert label["case"] == name
+        signature = tuple(sorted((f["service"], f["chaos_type"]) for f in label["faults"]
+                                 if f["role"] == "required"))
+        signatures[row["split"]].add((row["system"], signature))
         score = grade(answer(turns[-1]["text"]), label)
         tolerant = grade(embedded_answer(turns[-1]["text"]), label)
         score["embedded_json"] = tolerant
@@ -155,7 +159,10 @@ def analyze(root):
             "valid": sum(s["valid_roots"] for s in tolerant),
             "exact": sum(s["exact_roots"] for s in tolerant),
             "mean_edge_f1": statistics.mean(edge_scores) if edge_scores else None}
-    return {"by_system": groups, "scores": scores, "gac": compile_openings(runs, cohort, scores),
+    signature_counts = {"train": len(signatures["train"]), "dev": len(signatures["dev"]),
+                        "shared": len(signatures["train"] & signatures["dev"]),
+                        "union": len(signatures["train"] | signatures["dev"])}
+    return {"fault_signature_counts": signature_counts, "by_system": groups, "scores": scores, "gac": compile_openings(runs, cohort, scores),
             "complete_two_round_openings": whole_round_openings(runs, cohort),
             "two_round_literals_including_successful_sql": whole_round_openings(runs, cohort, include_sql=True),
             "opening_batches": dict(Counter(" + ".join(s["first_batch"]) for s in scores.values()))}
