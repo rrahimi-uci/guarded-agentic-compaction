@@ -1,19 +1,12 @@
 import json
 from pathlib import Path
-import sys
-
 import numpy as np
 from scipy.stats import binom
 
-PILOT = Path(__file__).resolve().parents[2] / "experiments" / "hidden_loss"
-sys.path.insert(0, str(PILOT))
-# Load the study's local modules without relying on the working directory.
-from power_limit import limit
-import importlib.util
-spec = importlib.util.spec_from_file_location("hidden_loss_analysis", PILOT / "analysis.py")
-analysis = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(analysis)
-sys.path.pop(0)
+from experiments.hidden_loss import analysis
+from experiments.hidden_loss.power_limit import limit
+
+PILOT = Path(analysis.__file__).parent
 
 
 def test_envelope_and_noise_bound():

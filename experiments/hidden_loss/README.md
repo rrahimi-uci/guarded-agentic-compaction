@@ -41,7 +41,7 @@ These are ceilings on the probability of making a particular release decision. T
 
 ## Reproduction and data credits
 
-From the repository root, with NumPy, SciPy and Matplotlib installed:
+From the repository root, with NumPy, SciPy and Matplotlib installed (tested with 2.5.1, 1.18.0 and 3.11.1 respectively):
 
 ```sh
 python experiments/hidden_loss/analysis.py

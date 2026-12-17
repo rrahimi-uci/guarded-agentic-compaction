@@ -18,7 +18,7 @@ for method, label, color, marker in styles:
 axes[0].set(title="Controlled update with 5 points of hidden loss",
             xlabel="Repeats per version per task",xticks=[2,4,8],ylabel="Mean 95% upper limit (percentage points)")
 axes[0].axhline(5, color="#333333", linestyle=":", label="Known loss")
-axes[0].legend(frameon=False,fontsize=8)
+axes[0].legend(frameon=True, facecolor="white", framealpha=1, fontsize=8, loc="center left", bbox_to_anchor=(0.01, .29))
 labels = ["SWE primary","SWE reserved","SWE unchanged","Retail primary","Retail reserved","Retail unchanged"]
 for j,(method,label,color,marker) in enumerate(styles):
     for i,row in enumerate(r["field"]):
@@ -27,6 +27,7 @@ for j,(method,label,color,marker) in enumerate(styles):
         axes[1].hlines(y,100*lo,100*hi,color=color,linewidth=1.5)
         axes[1].plot(hi*100,y,color=color,marker=marker,markersize=5)
 axes[1].axvline(2,ls=":",color="#333333")
+axes[1].text(2.3, -.33, "2-point margin", fontsize=8, color="#333333")
 axes[1].set(title="Intervals on released agent outcomes",xlabel="Hidden loss (percentage points)",
             yticks=range(6),yticklabels=labels)
 axes[1].invert_yaxis()
