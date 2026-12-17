@@ -2,6 +2,7 @@
 from collections import Counter
 import hashlib
 import json
+import re
 from pathlib import Path
 import statistics
 import sys
@@ -25,6 +26,15 @@ def answer(text):
     except ValueError:
         return {}
     return parsed if isinstance(parsed, dict) else {}
+
+
+def embedded_answer(text):
+    """Sensitivity: accept exactly one fenced JSON object surrounded by prose."""
+    strict = answer(text)
+    if strict:
+        return strict
+    blocks = re.findall(r"```(?:json)?[ \t]*\n(.*?)```", text or "", flags=re.S | re.I)
+    return answer(blocks[0]) if len(blocks) == 1 else {}
 
 
 def grade(pred, label):
@@ -85,6 +95,26 @@ def compile_openings(runs, cohort, scores):
             "report": res.report(), "rejections": dict(res.rejection_by_stage)}
 
 
+def whole_round_openings(runs, cohort):
+    """Exact two-round controls; every call in both batches must be represented."""
+    counts = {"train": Counter(), "dev": Counter()}
+    for row in cohort:
+        turns = runs[row["name"]]["turns"]
+        if len(turns) < 2:
+            continue
+        rounds = []
+        for turn in turns[:2]:
+            calls = turn["calls"]
+            if not calls or any(c["name"] not in {"schema", "log_summary", "span_summary"}
+                                or "error" in c["result"] for c in calls):
+                break
+            rounds.append([(c["name"], c["arguments"]) for c in calls])
+        if len(rounds) == 2:
+            counts[row["split"]][json.dumps(rounds, sort_keys=True)] += 1
+    return [{"rounds": json.loads(key), "train": n, "dev": counts["dev"][key]}
+            for key, n in counts["train"].most_common()]
+
+
 def analyze(root):
     cohort = json.loads((HERE / "cohort.json").read_text())
     runs, scores = {}, {}
@@ -98,8 +128,13 @@ def analyze(root):
         label = json.loads((root / "grades" / (name + ".json")).read_text())
         assert label["case"] == name
         score = grade(answer(turns[-1]["text"]), label)
+        tolerant = grade(embedded_answer(turns[-1]["text"]), label)
+        score["embedded_json"] = tolerant
         scores[name] = dict(score, system=row["system"], split=row["split"], turns=len(turns),
-                            calls=len(calls), errors=sum("error" in c["result"] for c in calls),
+                            calls=len(calls),
+                            input_tokens=sum(t["usage"]["prompt_tokens"] for t in turns),
+                            output_tokens=sum(t["usage"]["completion_tokens"] for t in turns),
+                            errors=sum("error" in c["result"] for c in calls),
                             first_batch=[c["name"] for c in turns[0]["calls"]],
                             batched=any(len(t["calls"]) > 1 for t in turns),
                             tool_rounds=sum(bool(t["calls"]) for t in turns))
@@ -110,8 +145,15 @@ def analyze(root):
         groups[system] = {"n": len(subset), "exact": sum(s["exact_roots"] for s in subset),
             "valid_roots": sum(s["valid_roots"] for s in subset), "n_edge": len(edges),
             "mean_edge_f1": statistics.mean(edges) if edges else None,
-            **{key: sum(s[key] for s in subset) for key in ["turns", "calls", "errors", "batched"]}}
+            **{key: sum(s[key] for s in subset) for key in ["turns", "calls", "errors", "batched", "input_tokens", "output_tokens"]}}
+        tolerant = [s["embedded_json"] for s in subset]
+        edge_scores = [s["edge_f1"] for s in tolerant if s["edge_f1"] is not None]
+        groups[system]["embedded_json"] = {
+            "valid": sum(s["valid_roots"] for s in tolerant),
+            "exact": sum(s["exact_roots"] for s in tolerant),
+            "mean_edge_f1": statistics.mean(edge_scores) if edge_scores else None}
     return {"by_system": groups, "scores": scores, "gac": compile_openings(runs, cohort, scores),
+            "complete_two_round_openings": whole_round_openings(runs, cohort),
             "opening_batches": dict(Counter(" + ".join(s["first_batch"]) for s in scores.values()))}
 
 

@@ -22,3 +22,5 @@ python -m pytest tests/unit/test_openrca_pilot.py
 ```
 
 The compiler can replay the fixed span and log summaries and schema lookups. It treats the arbitrary SQL interface as a barrier because SQLite permits nondeterministic expressions. Tool errors and cases with incorrect answers remain in the trace inventory. Repeated calls in a single model response count as one decision round. Reported reductions from mining are potential reductions before calibration and execution.
+
+The primary grader accepts a JSON object or a single fenced object as the whole answer. After the first answer contained prose followed by a JSON object, we added a separately reported sensitivity that also accepts a single fenced JSON block embedded in prose. The extraction rule uses no labels, and the original primary outcome remains the compiler input.
